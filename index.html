@@ -1,10 +1,20 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>Apothecary Lab PRO</title>
+  <!-- Tailwind CSS for responsive layout helpers -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
+    /* =====================================================================
+       DESIGN TOKENS & BASE THEME
+       ===================================================================== */
     :root {
       --bg-dark: #181411;
       --shelf-wood: #2d221a;
@@ -19,239 +29,241 @@
       --good: #81b29a;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       background: var(--bg-dark);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Lo-fi Background Shelves + Digital Amber Apothecary Bottles */
+    /* =====================================================================
+       LO-FI BACKGROUND SHELVES & DIGITAL AMBER APOTHECARY BOTTLES
+       Uses CSS Grid with explicit rows so it never collapses on mobile WebViews
+       ===================================================================== */
     .lab-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      padding: 40px 0 120px;
-      opacity: 0.42;
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      padding: 20px 0 60px;
+      opacity: 0.82;
+      background: radial-gradient(circle at 50% 20%, #2a1f16 0%, #181411 70%);
     }
 
     .shelf-row {
       position: relative;
       display: flex;
       align-items: flex-end;
-      justify-content: space-around;
-      padding: 0 6%;
-      height: 110px;
-      border-bottom: 10px solid var(--shelf-wood);
-      box-shadow: 0 4px 0 var(--shelf-edge), 0 10px 20px rgba(0, 0, 0, 0.55);
+      justify-content: space-evenly;
+      padding: 0 12px 10px;
+      border-bottom: 12px solid var(--shelf-wood);
+      box-shadow: 0 4px 0 var(--shelf-edge), 0 12px 24px rgba(0, 0, 0, 0.65);
     }
 
     .bottle {
       position: relative;
-      width: 34px;
-      height: 62px;
-      border-radius: 8px 8px 4px 4px;
+      flex: 0 0 36px;
+      height: 68px;
+      border-radius: 9px 9px 4px 4px;
       background: linear-gradient(
         90deg,
         var(--amber-dark) 0%,
-        var(--amber-mid) 35%,
+        var(--amber-mid) 30%,
         var(--amber-light) 55%,
-        var(--amber-mid) 75%,
+        var(--amber-mid) 78%,
         var(--amber-dark) 100%
       );
-      border: 1px solid rgba(255, 200, 130, 0.25);
-      box-shadow: inset 0 -10px 16px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 210, 140, 0.45);
+      box-shadow:
+        inset 0 -12px 18px rgba(0, 0, 0, 0.5),
+        0 6px 14px rgba(0, 0, 0, 0.45);
     }
 
-    .bottle.tall { height: 78px; width: 32px; }
-    .bottle.wide { height: 54px; width: 44px; border-radius: 10px 10px 4px 4px; }
+    .bottle.tall {
+      flex-basis: 32px;
+      height: 88px;
+    }
 
-    /* Bottle neck + cap */
+    .bottle.wide {
+      flex-basis: 48px;
+      height: 58px;
+      border-radius: 12px 12px 4px 4px;
+    }
+
+    /* Dark apothecary cap / stopper */
     .bottle::before {
       content: "";
       position: absolute;
       top: -12px;
       left: 50%;
       transform: translateX(-50%);
-      width: 14px;
+      width: 15px;
       height: 12px;
       background: #1a120d;
       border-radius: 3px 3px 0 0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    /* Lo-fi paper label */
+    /* Stylized cream paper label */
     .bottle::after {
       content: "";
       position: absolute;
       top: 42%;
-      left: 14%;
-      right: 14%;
+      left: 12%;
+      right: 12%;
       height: 28%;
-      background: rgba(243, 233, 220, 0.72);
+      background: rgba(243, 233, 220, 0.82);
       border-radius: 2px;
       box-shadow: inset 0 0 0 1px rgba(60, 40, 20, 0.25);
     }
 
-    /* Main Foreground App */
-    .app {
+    /* =====================================================================
+       FOREGROUND FROSTED PANELS & LAYOUT
+       ===================================================================== */
+    .app-shell {
       position: relative;
       z-index: 1;
-      max-width: 720px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 18px 16px 40px;
-      display: grid;
-      gap: 14px;
+      padding: 16px 14px 48px;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      background: rgba(28, 22, 18, 0.88);
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 12px;
+    .frosted-panel {
+      background: rgba(28, 22, 18, 0.78);
+      border: 1px solid rgba(212, 163, 115, 0.26);
+      border-radius: 16px;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
-    header h1 {
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
+    /* =====================================================================
+       PIPETTE & DROPLET ANIMATION
+       ===================================================================== */
+    .pipette-wrap {
+      transform-origin: center top;
+      transition: transform 0.18s ease-out;
     }
 
-    .grade-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: #3a2e25;
-      color: var(--accent);
+    .pipette-wrap.dip {
+      transform: translateY(10px);
     }
 
-    .panel {
-      background: rgba(28, 22, 18, 0.88);
-      border: 1px solid rgba(212, 163, 115, 0.2);
-      border-radius: 12px;
-      padding: 14px;
-      backdrop-filter: blur(4px);
+    @keyframes dropFall {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      75% {
+        transform: translateY(62px) scale(0.95);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(74px) scale(1.4, 0.3);
+        opacity: 0;
+      }
     }
 
-    .organ-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
+    .falling-drop {
+      animation: dropFall 0.36s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
     }
 
+    /* Liquid level smooth rise */
+    #beakerLiquid {
+      transition: height 0.35s ease, y 0.35s ease, fill 0.4s ease;
+    }
+
+    /* =====================================================================
+       INTERACTIVE CONTROLS (MOBILE-SAFE)
+       ===================================================================== */
     .ing-btn {
-      background: #2b221c;
+      background: rgba(43, 34, 28, 0.9);
       color: var(--text-main);
       border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 8px;
-      padding: 10px 8px;
+      border-radius: 12px;
+      padding: 10px;
       text-align: left;
       cursor: pointer;
-      touch-action: manipulation; /* Prevents mobile pointercancel on taps */
+      touch-action: manipulation;
       user-select: none;
-      transition: transform 0.08s ease, background 0.15s ease;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ing-btn:hover {
+      background: rgba(58, 46, 37, 0.95);
+      border-color: rgba(212, 163, 115, 0.55);
     }
 
     .ing-btn:active {
       transform: scale(0.97);
-      background: #3d3027;
     }
 
-    .ing-name {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
-    .ing-meta {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .stats-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      margin-bottom: 10px;
-      color: var(--text-muted);
-    }
-
-    .bar-wrap {
-      display: grid;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-    }
-
-    .bar {
-      height: 8px;
-      background: #14100d;
+    .filter-chip {
+      padding: 6px 12px;
       border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      transition: width 0.2s ease;
-    }
-
-    .feedback-box {
-      background: #1f1915;
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      line-height: 1.4;
-      border-radius: 0 6px 6px 0;
-    }
-
-    .status-line {
       font-size: 0.78rem;
-      color: var(--good);
-      min-height: 1.1em;
-      margin-top: 8px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn-secondary {
-      background: #3a2e25;
-      color: var(--text-main);
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(212, 163, 115, 0.28);
+      background: rgba(28, 22, 18, 0.75);
+      color: var(--text-muted);
       cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      color: #181411;
+      border-color: var(--accent);
+    }
+
+    .step-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid rgba(212, 163, 115, 0.28);
+      background: rgba(28, 22, 18, 0.8);
+      color: var(--text-muted);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .step-btn.active {
+      background: var(--amber-mid);
+      color: var(--text-main);
+      border-color: var(--amber-light);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(24, 20, 17, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 163, 115, 0.35);
+      border-radius: 999px;
     }
   </style>
 </head>
 <body>
-
-  <!-- Lo-fi Background Shelves with Amber Apothecary Bottles -->
+  <!-- =====================================================================
+       LO-FI BACKGROUND SHELVES WITH AMBER APOTHECARY BOTTLES
+       ===================================================================== -->
   <div class="lab-backdrop" aria-hidden="true">
     <div class="shelf-row">
       <div class="bottle tall"></div>
@@ -259,6 +271,7 @@
       <div class="bottle"></div>
       <div class="bottle tall"></div>
       <div class="bottle wide"></div>
+      <div class="bottle hidden sm:block"></div>
     </div>
     <div class="shelf-row">
       <div class="bottle wide"></div>
@@ -266,6 +279,7 @@
       <div class="bottle"></div>
       <div class="bottle tall"></div>
       <div class="bottle"></div>
+      <div class="bottle wide hidden sm:block"></div>
     </div>
     <div class="shelf-row">
       <div class="bottle"></div>
@@ -273,155 +287,554 @@
       <div class="bottle tall"></div>
       <div class="bottle"></div>
       <div class="bottle wide"></div>
+      <div class="bottle tall hidden sm:block"></div>
     </div>
   </div>
 
-  <div class="app">
-    <header>
-      <h1>Apothecary Lab PRO</h1>
-      <span id="gradeBadge" class="grade-badge">Empty Beaker</span>
+  <!-- =====================================================================
+       MAIN APPLICATION
+       ===================================================================== -->
+  <div class="app-shell space-y-4">
+    <!-- Header -->
+    <header class="frosted-panel px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-wide text-[#f3e9dc]">
+          Apothecary Lab <span class="text-[#e08e2b]">PRO</span>
+        </h1>
+        <p class="text-xs text-[#b09e8d]">Perfumery Compounding Simulator</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="muteToggle"
+          type="button"
+          class="step-btn flex items-center gap-1"
+          title="Toggle droplet SFX"
+        >
+          🔊 SFX On
+        </button>
+        <span
+          id="gradeBadge"
+          class="px-3 py-1 rounded-full text-xs font-bold bg-[#3a2e25] text-[#d4a373] border border-[#d4a373]/30"
+        >
+          Empty Beaker
+        </span>
+      </div>
     </header>
 
-    <section class="panel">
-      <div class="stats-row">
-        <span>Total: <strong id="totalGrams">0.0</strong>g</span>
-        <span>Active Conc: <strong id="activeConc">0%</strong></span>
-        <span>Solvents: <strong id="solventPct">0%</strong></span>
+    <!-- IFRA 51st Amendment Warning Banner (hidden when safe) -->
+    <div
+      id="ifraBanner"
+      class="hidden frosted-panel border-[#e07a5f]/70 bg-[#3a1f19]/85 px-4 py-3 text-sm text-[#ffd8ce]"
+    >
+      <div class="font-bold text-[#e07a5f] flex items-center gap-2">
+        ⚠️ IFRA 51st Amendment (Cat. 4) Warning
       </div>
+      <ul id="ifraList" class="mt-1 list-disc list-inside text-xs space-y-0.5"></ul>
+    </div>
 
-      <div class="bar-wrap">
-        <div>
-          <div class="bar-label"><span>Top</span><span id="topPct">0%</span></div>
-          <div class="bar"><div id="topBar" class="bar-fill" style="background:#f2cc8f;"></div></div>
+    <!-- Top Workspace Grid: Beaker Visualizer + Telemetry -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <!-- Visual Beaker & Animated Pipette -->
+      <section class="frosted-panel p-4 md:col-span-5 flex flex-col items-center justify-between">
+        <div class="w-full flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#b09e8d]">Mixing Vessel</span>
+          <span class="text-xs text-[#d4a373] font-medium"><span id="beakerTotalLabel">0.0</span>g / 50g</span>
         </div>
-        <div>
-          <div class="bar-label"><span>Heart</span><span id="heartPct">0%</span></div>
-          <div class="bar"><div id="heartBar" class="bar-fill" style="background:#81b29a;"></div></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>Base</span><span id="basePct">0%</span></div>
-          <div class="bar"><div id="baseBar" class="bar-fill" style="background:#d4a373;"></div></div>
-        </div>
-      </div>
 
-      <div id="feedbackBox" class="feedback-box">
-        Tap any material below to add a 0.5g drop. Solvents (like DPG & Alcohol) dilute impact without adding scent.
-      </div>
-      <div id="statusLine" class="status-line"></div>
+        <svg
+          viewBox="0 0 220 260"
+          class="w-full max-w-[230px] h-auto select-none"
+          aria-label="Interactive mixing beaker and pipette"
+        >
+          <defs>
+            <clipPath id="beakerClip">
+              <rect x="48" y="102" width="124" height="136" rx="14" ry="14" />
+            </clipPath>
+            <linearGradient id="glassSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)" />
+              <stop offset="18%" stop-color="rgba(255,255,255,0.04)" />
+              <stop offset="82%" stop-color="rgba(255,255,255,0.02)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0.16)" />
+            </linearGradient>
+          </defs>
 
-      <div class="actions">
-        <button class="btn-secondary" onclick="clearBeaker()">Clear Beaker</button>
+          <!-- Animated Pipette -->
+          <g id="pipette" class="pipette-wrap">
+            <!-- Rubber bulb -->
+            <rect x="98" y="6" width="24" height="24" rx="12" fill="#4f2306" stroke="#d4a373" stroke-width="1.5" />
+            <!-- Glass tube -->
+            <path d="M104 30 L116 30 L114 70 L111 82 L109 82 L106 70 Z" fill="rgba(243,233,220,0.22)" stroke="#d4a373" stroke-width="1.5" />
+            <!-- Liquid inside pipette tip -->
+            <path id="pipetteTipLiquid" d="M106.5 64 L113.5 64 L111 80 L109 80 Z" fill="#e08e2b" opacity="0.85" />
+          </g>
+
+          <!-- Droplet Container (spawned dynamically on pour) -->
+          <g id="dropletLayer"></g>
+
+          <!-- Beaker Back Glow -->
+          <rect x="48" y="102" width="124" height="136" rx="14" ry="14" fill="rgba(20,16,13,0.55)" />
+
+          <!-- Dynamic Liquid Fill -->
+          <g clip-path="url(#beakerClip)">
+            <rect id="beakerLiquid" x="46" y="238" width="128" height="0" fill="#e08e2b" opacity="0.88" />
+            <!-- Subtle meniscus highlight -->
+            <line id="beakerMeniscus" x1="48" y1="238" x2="172" y2="238" stroke="rgba(255,255,255,0.35)" stroke-width="2" opacity="0" />
+          </g>
+
+          <!-- Beaker Outline & Spout -->
+          <path
+            d="M40 96 L48 104 L48 224 Q48 238 62 238 L158 238 Q172 238 172 224 L172 104 L180 96"
+            fill="url(#glassSheen)"
+            stroke="rgba(243,233,220,0.65)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Graduation Marks -->
+          <g stroke="rgba(243,233,220,0.38)" stroke-width="1.2" font-size="8" fill="rgba(243,233,220,0.55)">
+            <line x1="56" y1="128" x2="72" y2="128" />
+            <text x="76" y="131">40g</text>
+            <line x1="56" y1="156" x2="68" y2="156" />
+            <text x="72" y="159">30g</text>
+            <line x1="56" y1="184" x2="72" y2="184" />
+            <text x="76" y="187">20g</text>
+            <line x1="56" y1="212" x2="68" y2="212" />
+            <text x="72" y="215">10g</text>
+          </g>
+        </svg>
+
+        <!-- Step Size Selector -->
+        <div class="w-full mt-2 pt-3 border-t border-[#d4a373]/20 flex items-center justify-between gap-2">
+          <span class="text-xs text-[#b09e8d] font-medium">Pour Step</span>
+          <div class="flex gap-1.5" id="stepSelector">
+            <button type="button" class="step-btn" data-step="0.1">0.1g</button>
+            <button type="button" class="step-btn active" data-step="0.5">0.5g</button>
+            <button type="button" class="step-btn" data-step="1.0">1.0g</button>
+            <button type="button" class="step-btn" data-step="5.0">5.0g</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Telemetry, Scent Pyramid & Coaching -->
+      <section class="frosted-panel p-4 md:col-span-7 flex flex-col justify-between space-y-4">
+        <!-- Quick Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="bg-[#1f1915]/80 rounded-xl p-2.5 border border-[#d4a373]/15">
+            <div class="text-[11px] text-[#b09e8d]">Total Batch</div>
+            <div class="text-base font-bold text-[#f3e9dc]"><span id="totalGrams">0.0</span>g</div>
+          </div>
+          <div class="bg-[#1f1915]/80 rounded-xl p-2.5 border border-[#d4a373]/15">
+            <div class="text-[11px] text-[#b09e8d]">Active Oil</div>
+            <div class="text-base font-bold text-[#e08e2b]" id="activeConc">0%</div>
+          </div>
+          <div class="bg-[#1f1915]/80 rounded-xl p-2.5 border border-[#d4a373]/15">
+            <div class="text-[11px] text-[#b09e8d]">Solvents</div>
+            <div class="text-base font-bold text-[#b09e8d]" id="solventPct">0%</div>
+          </div>
+          <div class="bg-[#1f1915]/80 rounded-xl p-2.5 border border-[#d4a373]/15">
+            <div class="text-[11px] text-[#b09e8d]">Batch Cost</div>
+            <div class="text-base font-bold text-[#81b29a]" id="totalCost">$0.00</div>
+          </div>
+        </div>
+
+        <!-- Olfactory Pyramid Bars (Active Oil Only — Solvents Contribute 0%) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#b09e8d]">Scent Pyramid (Active Oil)</span>
+            <span class="text-[11px] text-[#b09e8d]">Target: 15–35 / 15–35 / 40–65%</span>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-[#f2cc8f] font-medium">Top Notes</span>
+              <span id="topPct" class="font-semibold">0%</span>
+            </div>
+            <div class="h-2.5 bg-[#14100d] rounded-full overflow-hidden">
+              <div id="topBar" class="h-full bg-[#f2cc8f] transition-all duration-200" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-[#81b29a] font-medium">Heart Notes</span>
+              <span id="heartPct" class="font-semibold">0%</span>
+            </div>
+            <div class="h-2.5 bg-[#14100d] rounded-full overflow-hidden">
+              <div id="heartBar" class="h-full bg-[#81b29a] transition-all duration-200" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-[#d4a373] font-medium">Base Notes</span>
+              <span id="basePct" class="font-semibold">0%</span>
+            </div>
+            <div class="h-2.5 bg-[#14100d] rounded-full overflow-hidden">
+              <div id="baseBar" class="h-full bg-[#d4a373] transition-all duration-200" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Coaching Feedback -->
+        <div class="bg-[#1f1915]/90 border-l-4 border-[#d4a373] rounded-r-xl p-3 text-sm leading-relaxed text-[#f3e9dc]" id="feedbackBox">
+          Tap any material below to begin compounding. Solvents (DPG, Perfumer's Alcohol, Benzyl Alcohol) dilute concentration and add cost without contributing to the scent pyramid.
+        </div>
+
+        <!-- Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span id="statusLine" class="text-xs text-[#81b29a] min-h-[1rem]"></span>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="undoBtn"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#3a2e25] text-[#f3e9dc] border border-[#d4a373]/25 hover:bg-[#4a3a2f] disabled:opacity-40"
+            >
+              ↩ Undo
+            </button>
+            <button
+              type="button"
+              id="clearBtn"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#3a2e25] text-[#e07a5f] border border-[#e07a5f]/30 hover:bg-[#4f251c]"
+            >
+              Clear Beaker
+            </button>
+            <button
+              type="button"
+              id="exportBtn"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#a85614] text-[#f3e9dc] border border-[#e08e2b]/60 hover:bg-[#c26619]"
+            >
+              📋 Export Formula
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Formula Breakdown Table -->
+    <section class="frosted-panel p-4">
+      <h2 class="text-sm font-bold text-[#d4a373] uppercase tracking-wider mb-3">Formula Breakdown</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="text-[#b09e8d] border-b border-[#d4a373]/20">
+              <th class="pb-2 pr-2">Material</th>
+              <th class="pb-2 px-2">Role</th>
+              <th class="pb-2 px-2 text-right">Grams</th>
+              <th class="pb-2 px-2 text-right">% Batch</th>
+              <th class="pb-2 px-2 text-right">Cost</th>
+              <th class="pb-2 pl-2 text-right">Adjust</th>
+            </tr>
+          </thead>
+          <tbody id="formulaTableBody" class="divide-y divide-[#d4a373]/10">
+            <tr>
+              <td colspan="6" class="py-4 text-center text-[#b09e8d]">Your beaker is empty.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section class="panel">
-      <h2 style="font-size:0.9rem; color:var(--accent);">Perfumer's Organ (+0.5g per tap)</h2>
-      <div id="organGrid" class="organ-grid"></div>
+    <!-- Perfumer's Organ (Search + Filter + Mobile-Safe Buttons) -->
+    <section class="frosted-panel p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-[#d4a373] uppercase tracking-wider">
+          Perfumer's Organ (+<span id="stepLabel">0.5</span>g per tap)
+        </h2>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search ingredients..."
+          class="w-full sm:w-56 px-3 py-1.5 rounded-lg bg-[#14100d]/90 border border-[#d4a373]/30 text-sm text-[#f3e9dc] placeholder-[#b09e8d]/70 focus:outline-none focus:border-[#e08e2b]"
+        />
+      </div>
+
+      <!-- Category Filters -->
+      <div class="flex flex-wrap gap-2" id="filterBar">
+        <button type="button" class="filter-chip active" data-filter="all">All</button>
+        <button type="button" class="filter-chip" data-filter="top">Top</button>
+        <button type="button" class="filter-chip" data-filter="heart">Heart</button>
+        <button type="button" class="filter-chip" data-filter="base">Base</button>
+        <button type="button" class="filter-chip" data-filter="solvent">Solvent</button>
+      </div>
+
+      <!-- Ingredient Grid -->
+      <div id="organGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 pt-1"></div>
     </section>
   </div>
 
+  <!-- Toast / Confirmation Modal -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#2d221a] border border-[#e08e2b] text-[#f3e9dc] text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"
+  ></div>
+
   <script>
-    // 1. Web Audio Droplet SFX (sine pitch sweep)
+    /* =====================================================================
+       1. NORMALIZED MATERIAL LIBRARY
+       Clean snake_case IDs prevent pointer/lookup mismatch bugs on mobile.
+       ===================================================================== */
+    const MATERIALS = [
+      // Top Notes
+      { id: "bergamot", name: "Bergamot", category: "top", isSolvent: false, costPerG: 0.28, color: "#e9c46a", ifraCat4Max: 0.4 },
+      { id: "grapefruit", name: "Grapefruit", category: "top", isSolvent: false, costPerG: 0.24, color: "#f4a261", ifraCat4Max: 4.0 },
+      { id: "lemon_terps", name: "Lemon Terps", category: "top", isSolvent: false, costPerG: 0.14, color: "#f2e86d", ifraCat4Max: 2.0 },
+      { id: "dihydromyrcenol", name: "Dihydromyrcenol", category: "top", isSolvent: false, costPerG: 0.08, color: "#a8dadc", ifraCat4Max: null },
+      { id: "floralozone", name: "Floralozone", category: "top", isSolvent: false, costPerG: 0.19, color: "#90e0ef", ifraCat4Max: 3.1 },
+
+      // Heart Notes
+      { id: "hedione", name: "Hedione", category: "heart", isSolvent: false, costPerG: 0.11, color: "#d8f3dc", ifraCat4Max: null },
+      { id: "isoraldeine_95", name: "Isoraldeine 95", category: "heart", isSolvent: false, costPerG: 0.16, color: "#b5838d", ifraCat4Max: 10.6 },
+      { id: "dihydrolinalool", name: "Dihydrolinalool", category: "heart", isSolvent: false, costPerG: 0.12, color: "#b7e4c7", ifraCat4Max: null },
+      { id: "dimetol", name: "Dimetol", category: "heart", isSolvent: false, costPerG: 0.13, color: "#81b29a", ifraCat4Max: null },
+      { id: "iralia", name: "Iralia", category: "heart", isSolvent: false, costPerG: 0.22, color: "#c9ada7", ifraCat4Max: null },
+
+      // Base Notes
+      { id: "iso_e_super", name: "Iso E Super", category: "base", isSolvent: false, costPerG: 0.12, color: "#d4a373", ifraCat4Max: 21.4 },
+      { id: "ambroxan", name: "Ambroxan", category: "base", isSolvent: false, costPerG: 0.85, color: "#c89b6e", ifraCat4Max: null },
+      { id: "galaxolide", name: "Galaxolide", category: "base", isSolvent: false, costPerG: 0.09, color: "#ede0d4", ifraCat4Max: null },
+      { id: "romandolide", name: "Romandolide", category: "base", isSolvent: false, costPerG: 0.18, color: "#e6ccb2", ifraCat4Max: null },
+      { id: "exaltolide", name: "Exaltolide", category: "base", isSolvent: false, costPerG: 0.42, color: "#ddb892", ifraCat4Max: null },
+      { id: "sylvamber", name: "Sylvamber", category: "base", isSolvent: false, costPerG: 0.14, color: "#b08968", ifraCat4Max: 21.4 },
+      { id: "virginia_cedarwood", name: "Virginia Cedarwood", category: "base", isSolvent: false, costPerG: 0.15, color: "#7f5539", ifraCat4Max: null },
+      { id: "hindinol", name: "Hindinol", category: "base", isSolvent: false, costPerG: 0.55, color: "#bc6c25", ifraCat4Max: null },
+      { id: "vanilla_resinoid", name: "Vanilla Resinoid", category: "base", isSolvent: false, costPerG: 0.68, color: "#6f4518", ifraCat4Max: null },
+      { id: "frankincense_resinoid", name: "Frankincense Resinoid", category: "base", isSolvent: false, costPerG: 0.52, color: "#9c6644", ifraCat4Max: null },
+
+      // Solvents (Odorless diluents — contribute 0% to scent pyramid)
+      { id: "dpg", name: "DPG (Carrier)", category: "solvent", isSolvent: true, costPerG: 0.02, color: "#ffffff", ifraCat4Max: null },
+      { id: "perfumers_alcohol", name: "Perfumer's Alcohol (190-proof)", category: "solvent", isSolvent: true, costPerG: 0.03, color: "#ffffff", ifraCat4Max: null },
+      { id: "benzyl_alcohol", name: "Benzyl Alcohol", category: "solvent", isSolvent: true, costPerG: 0.04, color: "#ffffff", ifraCat4Max: 1.5 }
+    ];
+
+    /* =====================================================================
+       2. APP STATE
+       ===================================================================== */
+    const beaker = {};       // { materialId: grams }
+    const historyStack = []; // For Undo support: [{ id, delta }]
+    let currentStep = 0.5;
+    let currentFilter = "all";
+    let searchQuery = "";
+    let sfxEnabled = true;
     let audioCtx = null;
+
+    /* =====================================================================
+       3. WEB AUDIO API PROCEDURAL DROPLET SFX
+       Sine-wave sweep from 520Hz -> 160Hz over 0.12s
+       ===================================================================== */
     function playDropletSound() {
+      if (!sfxEnabled) return;
       try {
         if (!audioCtx) {
           audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
-        if (audioCtx.state === "suspended") audioCtx.resume();
-
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
 
         osc.type = "sine";
-        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.12);
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.12);
 
-        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.15);
-      } catch (e) {
-        // Ignore audio errors if blocked by browser policy
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } catch (err) {
+        // Safely ignore if browser restricts Web Audio
       }
     }
 
-    // 2. Normalized Material Library (fixes ID mismatches that caused "canceled")
-    const MATERIALS = [
-      { id: "iso_e_super", name: "Iso E Super", category: "base", isSolvent: false },
-      { id: "bergamot", name: "Bergamot", category: "top", isSolvent: false },
-      { id: "grapefruit", name: "Grapefruit", category: "top", isSolvent: false },
-      { id: "hedione", name: "Hedione", category: "heart", isSolvent: false },
-      { id: "irsaldeine_95", name: "Isoraldeine 95", category: "heart", isSolvent: false },
-      { id: "ambroxan", name: "Ambroxan", category: "base", isSolvent: false },
-      { id: "galaxolide", name: "Galaxolide", category: "base", isSolvent: false },
-      { id: "dpg", name: "DPG (Carrier)", category: "solvent", isSolvent: true },
-      { id: "ethanol_190", name: "Perfumer's Alcohol", category: "solvent", isSolvent: true }
-    ];
+    /* =====================================================================
+       4. PIPETTE & DROPLET ANIMATION
+       ===================================================================== */
+    function triggerPipetteAnimation(hexColor, isSolvent) {
+      const pipette = document.getElementById("pipette");
+      const tipLiquid = document.getElementById("pipetteTipLiquid");
+      const dropletLayer = document.getElementById("dropletLayer");
+      const dropColor = isSolvent ? "rgba(235, 245, 255, 0.8)" : hexColor;
 
-    const beaker = {}; // { id: grams }
+      tipLiquid.setAttribute("fill", dropColor);
+      pipette.classList.add("dip");
+      setTimeout(() => pipette.classList.remove("dip"), 180);
 
-    function renderOrgan() {
-      const grid = document.getElementById("organGrid");
-      grid.innerHTML = "";
-      MATERIALS.forEach((mat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ing-btn";
-        btn.innerHTML = `
-          <span class="ing-name">${mat.name}</span>
-          <span class="ing-meta">${mat.isSolvent ? "Solvent (odorless)" : mat.category.toUpperCase()}</span>
-        `;
-        // Use click instead of raw pointerdown/touchstart so mobile never fires "canceled"
-        btn.addEventListener("click", () => pourIngredient(mat.id, 0.5));
-        grid.appendChild(btn);
-      });
+      const drop = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      drop.setAttribute("cx", "110");
+      drop.setAttribute("cy", "86");
+      drop.setAttribute("r", "4.5");
+      drop.setAttribute("fill", dropColor);
+      drop.classList.add("falling-drop");
+      dropletLayer.appendChild(drop);
+
+      setTimeout(() => {
+        if (drop.parentNode) drop.parentNode.removeChild(drop);
+      }, 380);
     }
 
-    function pourIngredient(id, amount) {
+    /* =====================================================================
+       5. COLOR BLENDING HELPER (PROPORTIONAL TO ACTIVE OIL GRAMS)
+       ===================================================================== */
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function computeBlendedColor() {
+      let rSum = 0, gSum = 0, bSum = 0, activeWeight = 0;
+
+      MATERIALS.forEach((mat) => {
+        const g = beaker[mat.id] || 0;
+        if (!g || mat.isSolvent) return;
+        const rgb = hexToRgb(mat.color);
+        rSum += rgb.r * g;
+        gSum += rgb.g * g;
+        bSum += rgb.b * g;
+        activeWeight += g;
+      });
+
+      if (activeWeight === 0) {
+        // Pure clear solvent look
+        return { fill: "rgba(220, 238, 255, 0.45)", opacity: 0.55 };
+      }
+
+      const r = Math.round(rSum / activeWeight);
+      const g = Math.round(gSum / activeWeight);
+      const b = Math.round(bSum / activeWeight);
+      return { fill: `rgb(${r}, ${g}, ${b})`, opacity: 0.88 };
+    }
+
+    /* =====================================================================
+       6. POUR / ADJUST / UNDO / CLEAR
+       ===================================================================== */
+    function roundTenth(val) {
+      return Math.max(0, Math.round(val * 10) / 10);
+    }
+
+    function pourIngredient(id, delta, recordHistory = true) {
       const mat = MATERIALS.find((m) => m.id === id);
       const status = document.getElementById("statusLine");
-
       if (!mat) {
-        status.textContent = "Unknown material ID.";
+        status.textContent = "Material lookup error.";
         return;
       }
 
-      beaker[mat.id] = (beaker[mat.id] || 0) + amount;
-      playDropletSound();
-      status.textContent = `Added +${amount.toFixed(1)}g ${mat.name}`;
-      evaluateFormula();
+      const prev = beaker[id] || 0;
+      const next = roundTenth(prev + delta);
+      const actualDelta = roundTenth(next - prev);
+
+      if (delta > 0) {
+        beaker[id] = next;
+        if (recordHistory) historyStack.push({ id, delta });
+        playDropletSound();
+        triggerPipetteAnimation(mat.color, mat.isSolvent);
+        status.textContent = `Added +${delta.toFixed(1)}g ${mat.name}`;
+      } else {
+        if (next <= 0) {
+          delete beaker[id];
+        } else {
+          beaker[id] = next;
+        }
+        if (recordHistory && prev > 0) historyStack.push({ id, delta: -(actualDelta || Math.abs(delta)) });
+        status.textContent = `Removed ${Math.abs(delta).toFixed(1)}g ${mat.name}`;
+      }
+
+      updateDashboard();
+    }
+
+    function undoLastPour() {
+      const last = historyStack.pop();
+      if (!last) return;
+      pourIngredient(last.id, -last.delta, false);
+      document.getElementById("statusLine").textContent = "Undid last action.";
     }
 
     function clearBeaker() {
       Object.keys(beaker).forEach((k) => delete beaker[k]);
+      historyStack.length = 0;
       document.getElementById("statusLine").textContent = "Beaker cleared.";
-      evaluateFormula();
+      updateDashboard();
     }
 
-    function evaluateFormula() {
+    /* =====================================================================
+       7. RENDER PERFUMER'S ORGAN
+       ===================================================================== */
+    function renderOrgan() {
+      const grid = document.getElementById("organGrid");
+      grid.innerHTML = "";
+
+      const filtered = MATERIALS.filter((mat) => {
+        const matchesCat = currentFilter === "all" || mat.category === currentFilter;
+        const matchesSearch = mat.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-6 text-center text-sm text-[#b09e8d]">No matching ingredients.</div>`;
+        return;
+      }
+
+      filtered.forEach((mat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ing-btn";
+        const catColor = mat.isSolvent
+          ? "#90e0ef"
+          : mat.category === "top"
+            ? "#f2cc8f"
+            : mat.category === "heart"
+              ? "#81b29a"
+              : "#d4a373";
+
+        btn.innerHTML = `
+          <div class="flex items-start justify-between gap-1">
+            <span class="text-xs sm:text-sm font-semibold leading-tight">${mat.name}</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0 mt-1 border border-white/25" style="background:${mat.isSolvent ? "rgba(220,238,255,0.65)" : mat.color}"></span>
+          </div>
+          <div class="flex items-center justify-between mt-1.5 text-[11px] text-[#b09e8d]">
+            <span style="color:${catColor}">${mat.isSolvent ? "Solvent" : mat.category.toUpperCase()}</span>
+            <span>$${mat.costPerG.toFixed(2)}/g</span>
+          </div>
+          ${mat.ifraCat4Max !== null ? `<div class="mt-0.5 text-[10px] text-[#e08e2b]">IFRA max: ${mat.ifraCat4Max}%</div>` : ""}
+        `;
+
+        // Standard click listener + touch-action: manipulation prevents "canceled" bug on mobile
+        btn.addEventListener("click", () => pourIngredient(mat.id, currentStep));
+        grid.appendChild(btn);
+      });
+    }
+
+    /* =====================================================================
+       8. UPDATE DASHBOARD, BEAKER, IFRA, GRADING & BREAKDOWN TABLE
+       ===================================================================== */
+    function updateDashboard() {
       let total = 0;
       let solventTotal = 0;
       let top = 0, heart = 0, base = 0;
+      let totalCost = 0;
+      const ifraWarnings = [];
+
+      const rows = [];
 
       MATERIALS.forEach((mat) => {
         const g = beaker[mat.id] || 0;
         if (!g) return;
         total += g;
-        if (mat.isSolvent) {
-          solventTotal += g;
-        } else if (mat.category === "top") {
-          top += g;
-        } else if (mat.category === "heart") {
-          heart += g;
-        } else if (mat.category === "base") {
-          base += g;
-        }
+        totalCost += g * mat.costPerG;
+        if (mat.isSolvent) solventTotal += g;
+        else if (mat.category === "top") top += g;
+        else if (mat.category === "heart") heart += g;
+        else if (mat.category === "base") base += g;
+        rows.push({ mat, g });
       });
 
+      total = roundTenth(total);
       const activeTotal = top + heart + base;
       const topPct = activeTotal ? Math.round((top / activeTotal) * 100) : 0;
       const heartPct = activeTotal ? Math.round((heart / activeTotal) * 100) : 0;
@@ -429,55 +842,228 @@
       const activeConc = total ? Math.round((activeTotal / total) * 100) : 0;
       const solventPct = total ? Math.round((solventTotal / total) * 100) : 0;
 
+      // Update numbers
       document.getElementById("totalGrams").textContent = total.toFixed(1);
+      document.getElementById("beakerTotalLabel").textContent = total.toFixed(1);
       document.getElementById("activeConc").textContent = `${activeConc}%`;
       document.getElementById("solventPct").textContent = `${solventPct}%`;
+      document.getElementById("totalCost").textContent = `$${totalCost.toFixed(2)}`;
 
+      // Update Pyramid bars
       document.getElementById("topPct").textContent = `${topPct}%`;
       document.getElementById("heartPct").textContent = `${heartPct}%`;
       document.getElementById("basePct").textContent = `${basePct}%`;
-
       document.getElementById("topBar").style.width = `${topPct}%`;
       document.getElementById("heartBar").style.width = `${heartPct}%`;
       document.getElementById("baseBar").style.width = `${basePct}%`;
 
-      // Grading & Coaching System
+      // Update Undo button state
+      document.getElementById("undoBtn").disabled = historyStack.length === 0;
+
+      // Update SVG Beaker Liquid Level & Blended Color (max visual fill at 50g)
+      const maxVisualG = 50;
+      const fillRatio = Math.min(1, total / maxVisualG);
+      const liquidHeight = fillRatio * 130;
+      const liquidY = 238 - liquidHeight;
+      const blended = computeBlendedColor();
+      const liquidEl = document.getElementById("beakerLiquid");
+      const meniscusEl = document.getElementById("beakerMeniscus");
+
+      liquidEl.setAttribute("y", liquidY);
+      liquidEl.setAttribute("height", liquidHeight);
+      liquidEl.setAttribute("fill", blended.fill);
+      liquidEl.setAttribute("opacity", blended.opacity);
+      meniscusEl.setAttribute("y1", liquidY);
+      meniscusEl.setAttribute("y2", liquidY);
+      meniscusEl.setAttribute("opacity", total > 0 ? "0.65" : "0");
+
+      // Formula breakdown table & IFRA checks
+      const tbody = document.getElementById("formulaTableBody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-[#b09e8d]">Your beaker is empty.</td></tr>`;
+      } else {
+        tbody.innerHTML = "";
+        rows.forEach(({ mat, g }) => {
+          const pctBatch = total ? (g / total) * 100 : 0;
+          const cost = g * mat.costPerG;
+          const exceedsIfra = mat.ifraCat4Max !== null && pctBatch > mat.ifraCat4Max;
+
+          if (exceedsIfra) {
+            ifraWarnings.push(`${mat.name} is at ${pctBatch.toFixed(1)}% (max ${mat.ifraCat4Max}%)`);
+          }
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class="py-2 pr-2 font-medium text-[#f3e9dc]">
+              ${mat.name}
+              ${exceedsIfra ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-[#e07a5f]/25 text-[#e07a5f]">IFRA!</span>` : ""}
+            </td>
+            <td class="py-2 px-2 text-[#b09e8d] capitalize">${mat.category}</td>
+            <td class="py-2 px-2 text-right font-mono">${g.toFixed(1)}g</td>
+            <td class="py-2 px-2 text-right font-mono ${exceedsIfra ? "text-[#e07a5f] font-bold" : ""}">${pctBatch.toFixed(1)}%</td>
+            <td class="py-2 px-2 text-right font-mono text-[#81b29a]">$${cost.toFixed(2)}</td>
+            <td class="py-2 pl-2 text-right whitespace-nowrap">
+              <button type="button" class="px-2 py-0.5 rounded bg-[#3a2e25] hover:bg-[#4e3d31] text-xs font-bold mr-1" data-adj="-0.5" data-id="${mat.id}">−0.5</button>
+              <button type="button" class="px-2 py-0.5 rounded bg-[#3a2e25] hover:bg-[#4e3d31] text-xs font-bold" data-adj="0.5" data-id="${mat.id}">+0.5</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll("button[data-adj]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            pourIngredient(btn.dataset.id, parseFloat(btn.dataset.adj));
+          });
+        });
+      }
+
+      // IFRA Banner
+      const ifraBanner = document.getElementById("ifraBanner");
+      const ifraList = document.getElementById("ifraList");
+      if (ifraWarnings.length > 0) {
+        ifraBanner.classList.remove("hidden");
+        ifraList.innerHTML = ifraWarnings.map((w) => `<li>${w}</li>`).join("");
+      } else {
+        ifraBanner.classList.add("hidden");
+        ifraList.innerHTML = "";
+      }
+
+      // Real-time Grading & Coaching
       const badge = document.getElementById("gradeBadge");
       const box = document.getElementById("feedbackBox");
 
       if (total === 0) {
         badge.textContent = "Empty Beaker";
-        box.textContent = "Tap any material below to add a 0.5g drop. Solvents (DPG, Alcohol) dilute impact without adding scent.";
-        return;
-      }
-
-      if (activeTotal === 0) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#3a2e25] text-[#d4a373] border border-[#d4a373]/30";
+        box.textContent = "Tap any material below to begin compounding. Solvents dilute concentration and add cost without contributing to the scent pyramid.";
+      } else if (activeTotal === 0) {
         badge.textContent = "Carrier Only";
-        box.textContent = "Only odorless solvent in the beaker so far—add top, heart, or base materials to build a scent.";
-        return;
-      }
-
-      const missing = [];
-      if (topPct === 0) missing.push("top");
-      if (heartPct === 0) missing.push("heart");
-      if (basePct === 0) missing.push("base");
-
-      if (missing.length > 0) {
-        badge.textContent = "Needs Work";
-        box.textContent = `Missing ${missing.join(" and ")} note(s). Solvents are treated purely as diluents (${solventPct}% of batch).`;
-      } else if (topPct >= 15 && topPct <= 35 && heartPct >= 15 && heartPct <= 35 && basePct >= 40 && basePct <= 65) {
-        badge.textContent = "Master Blend";
-        box.textContent = `Great pyramid balance (${topPct}% / ${heartPct}% / ${basePct}% of active oil). Active concentration: ${activeConc}%.`;
-      } else if (topPct > 50 || heartPct > 50 || basePct > 75) {
-        badge.textContent = "Unbalanced";
-        box.textContent = `One family is dominating (${topPct}% top / ${heartPct}% heart / ${basePct}% base). Try smoothing it out with the lighter layers.`;
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#2b3a42] text-[#a8dadc] border border-[#a8dadc]/30";
+        box.textContent = "Only odorless solvent in the beaker so far—add top, heart, or base materials to build a fragrance.";
       } else {
-        badge.textContent = "Balanced";
-        box.textContent = `Solid structure (${topPct}% top / ${heartPct}% heart / ${basePct}% base). You're sitting at ${activeConc}% active oil concentration.`;
+        const missing = [];
+        if (topPct === 0) missing.push("top");
+        if (heartPct === 0) missing.push("heart");
+        if (basePct === 0) missing.push("base");
+
+        if (missing.length > 0) {
+          badge.textContent = "Needs Work";
+          badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#4f251c] text-[#e07a5f] border border-[#e07a5f]/40";
+          box.textContent = `Missing ${missing.join(" and ")} note(s). Solvents are treated strictly as odorless diluents (${solventPct}% of batch).`;
+        } else if (
+          topPct >= 15 && topPct <= 35 &&
+          heartPct >= 15 && heartPct <= 35 &&
+          basePct >= 40 && basePct <= 65
+        ) {
+          badge.textContent = "Master Blend";
+          badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#234034] text-[#81b29a] border border-[#81b29a]/50";
+          box.textContent = `Masterful pyramid balance (${topPct}% top / ${heartPct}% heart / ${basePct}% base of active oil). Active concentration: ${activeConc}%.`;
+        } else if (topPct > 50 || heartPct > 50 || basePct > 75) {
+          badge.textContent = "Unbalanced";
+          badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#4f3314] text-[#f4a261] border border-[#f4a261]/40";
+          box.textContent = `One family is dominating (${topPct}% top / ${heartPct}% heart / ${basePct}% base). Try smoothing it out with the lighter layers.`;
+        } else {
+          badge.textContent = "Balanced";
+          badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-[#2a3b34] text-[#b7e4c7] border border-[#81b29a]/40";
+          box.textContent = `Solid structure (${topPct}% top / ${heartPct}% heart / ${basePct}% base). Sitting at ${activeConc}% active oil concentration.`;
+        }
       }
     }
 
+    /* =====================================================================
+       9. EXPORT FORMULA TO CLIPBOARD (USES execCommand FOR iFRAME SAFETY)
+       ===================================================================== */
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.opacity = "1";
+      setTimeout(() => {
+        toast.style.opacity = "0";
+      }, 2200);
+    }
+
+    function exportFormula() {
+      const entries = MATERIALS.filter((m) => beaker[m.id] > 0);
+      if (entries.length === 0) {
+        showToast("Beaker is empty—nothing to export.");
+        return;
+      }
+
+      let total = 0;
+      let totalCost = 0;
+      entries.forEach((m) => {
+        total += beaker[m.id];
+        totalCost += beaker[m.id] * m.costPerG;
+      });
+
+      const lines = [
+        "=== Apothecary Lab PRO Formula ===",
+        `Grade: ${document.getElementById("gradeBadge").textContent}`,
+        `Total Weight: ${total.toFixed(1)}g | Active Conc: ${document.getElementById("activeConc").textContent} | Cost: $${totalCost.toFixed(2)}`,
+        "----------------------------------"
+      ];
+
+      entries.forEach((m) => {
+        const g = beaker[m.id];
+        const pct = ((g / total) * 100).toFixed(1);
+        lines.push(`${m.name} (${m.category}): ${g.toFixed(1)}g (${pct}%) — $${(g * m.costPerG).toFixed(2)}`);
+      });
+
+      const text = lines.join("\n");
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Formula copied to clipboard!");
+      } catch (e) {
+        showToast("Could not copy automatically.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =====================================================================
+       10. EVENT WIRING
+       ===================================================================== */
+    document.getElementById("stepSelector").querySelectorAll(".step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("stepSelector").querySelectorAll(".step-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentStep = parseFloat(btn.dataset.step);
+        document.getElementById("stepLabel").textContent = currentStep.toString();
+      });
+    });
+
+    document.getElementById("filterBar").querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.getElementById("filterBar").querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderOrgan();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderOrgan();
+    });
+
+    document.getElementById("muteToggle").addEventListener("click", (e) => {
+      sfxEnabled = !sfxEnabled;
+      e.target.textContent = sfxEnabled ? "🔊 SFX On" : "🔇 SFX Off";
+    });
+
+    document.getElementById("undoBtn").addEventListener("click", undoLastPour);
+    document.getElementById("clearBtn").addEventListener("click", clearBeaker);
+    document.getElementById("exportBtn").addEventListener("click", exportFormula);
+
+    // Initial render
     renderOrgan();
+    updateDashboard();
   </script>
 </body>
 </html>
+```
