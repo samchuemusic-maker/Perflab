@@ -233,13 +233,14 @@
   .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 9px; padding: 10px; margin-bottom: 8px; }
   .selected-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-family: sans-serif; font-size: 0.69rem; color: var(--brass-light); }
   .selected-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .sound-btn { background: #1a130e; border: 1px solid #4e3b2f; color: var(--brass-light); border-radius: 5px; padding: 2px 6px; font-size: 0.62rem; cursor: pointer; }
+  .sound-btn { background: #1a130e; border: 1px solid #4e3b2f; color: var(--brass-light); border-radius: 5px; padding: 2px 6px; font-size: 0.62rem; cursor: pointer; touch-action: manipulation; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   label { display: block; font-family: sans-serif; font-size: 0.6rem; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
   input[type="text"], input[type="number"] { width: 100%; padding: 8px 9px; border-radius: 6px; border: 1px solid #4e3b2f; background: #100b08; color: var(--parchment); font-size: 0.85rem; font-family: sans-serif; outline: none; }
+  input:disabled { opacity: 0.55; }
 
   .btn-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
-  .btn { border: 1px solid var(--brass-dim); border-radius: 7px; padding: 9px 5px; font-family: sans-serif; font-size: 0.68rem; font-weight: bold; letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer; }
+  .btn { border: 1px solid var(--brass-dim); border-radius: 7px; padding: 9px 5px; font-family: sans-serif; font-size: 0.68rem; font-weight: bold; letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer; touch-action: manipulation; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-pour { background: linear-gradient(180deg, #e0bd75 0%, #b58c42 100%); color: #18100b; border-color: #f0d394; }
   .btn-mix { background: #2b2019; color: var(--brass-light); }
@@ -273,11 +274,11 @@
 
   .chips { display: flex; gap: 5px; overflow-x: auto; padding: 7px 0 5px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: 0 0 auto; padding: 4px 9px; border-radius: 99px; border: 1px solid #4a372b; background: #120c09; color: var(--muted); font-family: sans-serif; font-size: 0.65rem; cursor: pointer; }
+  .chip { flex: 0 0 auto; padding: 4px 9px; border-radius: 99px; border: 1px solid #4a372b; background: #120c09; color: var(--muted); font-family: sans-serif; font-size: 0.65rem; cursor: pointer; touch-action: manipulation; }
   .chip.active { background: var(--brass); color: #16100b; font-weight: bold; }
 
   .catalog-list { max-height: 152px; overflow-y: auto; border: 1px solid #35271f; border-radius: 6px; background: #0f0a08; margin-top: 5px; }
-  .catalog-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 9px; border-bottom: 1px solid #231914; cursor: pointer; font-family: sans-serif; font-size: 0.76rem; }
+  .catalog-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 9px; border-bottom: 1px solid #231914; cursor: pointer; font-family: sans-serif; font-size: 0.76rem; touch-action: manipulation; }
   .catalog-item:last-child { border-bottom: none; }
   .catalog-item.selected { background: rgba(197, 159, 89, 0.2); color: var(--brass-light); }
   .item-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
@@ -292,7 +293,7 @@
   .ledger-row:last-child { border-bottom: none; }
   .ledger-sub { font-size: 0.63rem; color: var(--muted); }
   .badge-fail { color: var(--danger); font-weight: bold; }
-  .remove-btn { background: none; border: 1px solid #4e312c; color: #d78a7f; border-radius: 5px; padding: 2px 6px; font-size: 0.68rem; cursor: pointer; }
+  .remove-btn { background: none; border: 1px solid #4e312c; color: #d78a7f; border-radius: 5px; padding: 2px 6px; font-size: 0.68rem; cursor: pointer; touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -376,13 +377,13 @@
       <div><label for="amountInput">Amount (g)</label><input type="number" id="amountInput" min="0.01" max="100" step="0.1" value="5"></div>
       <div><label for="dilutionInput">Dilution (%)</label><input type="number" id="dilutionInput" min="0.1" max="100" step="0.1" value="100"></div>
     </div>
-    <button class="btn btn-solvent" id="topAlcoholBtn">Top Up Remaining with Perfumer's Alcohol</button>
+    <button type="button" class="btn btn-solvent" id="topAlcoholBtn">Top Up Remaining with Perfumer's Alcohol</button>
     <div class="btn-row">
-      <button class="btn btn-pour" id="pourBtn">Pour</button>
-      <button class="btn btn-mix" id="mixBtn">Mix</button>
-      <button class="btn btn-reset" id="resetBtn">Reset</button>
+      <button type="button" class="btn btn-pour" id="pourBtn">Pour</button>
+      <button type="button" class="btn btn-mix" id="mixBtn">Mix</button>
+      <button type="button" class="btn btn-reset" id="resetBtn">Reset</button>
     </div>
-    <button class="btn btn-export" id="exportBtn">Save Formula (.txt)</button>
+    <button type="button" class="btn btn-export" id="exportBtn">Save Formula (.txt)</button>
     <div class="toast" id="toast"></div>
   </div>
 
@@ -718,40 +719,59 @@ let audioCtx = null;
 
 function playDropletSound() {
   if (!state.soundOn) return;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return;
-  audioCtx = audioCtx || new Ctx();
-  if (audioCtx.state === "suspended") audioCtx.resume();
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    audioCtx = audioCtx || new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
 
-  const now = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
 
-  const baseFreq = 380 + Math.random() * 140;
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(baseFreq, now);
-  osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.1, now + 0.085);
+    const baseFreq = 380 + Math.random() * 140;
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(baseFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.1, now + 0.085);
 
-  gain.gain.setValueAtTime(0.001, now);
-  gain.gain.exponentialRampToValueAtTime(0.18, now + 0.012);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
 
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(now);
-  osc.stop(now + 0.12);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.12);
+  } catch (_) {}
 }
 
 const el = id => document.getElementById(id);
 const getTotalGrams = () => state.layers.reduce((s, l) => s + l.amount, 0);
 const getTotalCost = () => state.layers.reduce((s, l) => s + l.cost, 0);
 
-function setButtonsBusy(busy) { state.busy = busy; ["pourBtn", "mixBtn", "topAlcoholBtn", "exportBtn"].forEach(id => el(id).disabled = busy); }
+function setButtonsBusy(busy) {
+  state.busy = busy;
+  ["pourBtn", "mixBtn", "topAlcoholBtn", "exportBtn", "resetBtn", "dilutionInput"].forEach(id => {
+    const node = el(id);
+    if (!node) return;
+    if (id === "dilutionInput") {
+      const sel = CATALOG.find(x => x.id === state.selectedId);
+      node.disabled = busy || (sel && sel.category === "Solvent");
+    } else {
+      node.disabled = busy;
+    }
+  });
+}
+
 function showToast(msg, level = "info") { const t = el("toast"); t.textContent = msg; t.style.color = level === "alert" ? "var(--danger)" : level === "warn" ? "var(--warn)" : "var(--brass-light)"; }
 function hexToRgb(hex) { const h = hex.replace("#", ""); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
 function blendHex(items) {
   let wSum = 0, r = 0, g = 0, b = 0;
-  for (const i of items) { const [ir, ig, ib] = hexToRgb(i.tint); const w = i.amount * (i.dilution / 100); r += ir * w; g += ig * w; b += ib * w; wSum += w; }
+  for (const i of items) {
+    const [ir, ig, ib] = hexToRgb(i.tint);
+    const w = i.category === "Solvent" ? i.amount * 0.15 : i.amount * (i.dilution / 100);
+    r += ir * w; g += ig * w; b += ib * w; wSum += w;
+  }
   return wSum <= 0 ? "rgb(220,228,232)" : `rgb(${Math.round(r/wSum)}, ${Math.round(g/wSum)}, ${Math.round(b/wSum)})`;
 }
 
@@ -774,6 +794,7 @@ function evaluateIfra(extraLayer = null) {
   if (total <= 0) return { violations: [], flaggedNames: new Set(), flaggedGroups: new Set() };
   const byMat = new Map(), byGrp = new Map();
   for (const l of list) {
+    if (l.category === "Solvent") continue;
     const active = l.amount * (l.dilution / 100);
     byMat.set(l.name, (byMat.get(l.name) || 0) + active);
     if (l.groupKey) byGrp.set(l.groupKey, (byGrp.get(l.groupKey) || 0) + active);
@@ -806,17 +827,18 @@ function buildHonestScentReport() {
   let hasDpg = false;
 
   for (const l of state.layers) {
-    const active = l.amount * (l.dilution / 100);
     if (l.name.includes("Perfumer's Alcohol")) hasAlcohol = true;
     if (l.name.includes("DPG")) hasDpg = true;
-    if (l.category !== "Solvent") catWeight.set(l.category, (catWeight.get(l.category) || 0) + active);
+    if (l.category === "Solvent") continue;
+    const active = l.amount * (l.dilution / 100);
+    catWeight.set(l.category, (catWeight.get(l.category) || 0) + active);
     matActive.set(l.name, (matActive.get(l.name) || 0) + active);
   }
 
   const ratio = getExtractSolventStats();
   const sortedCats = [...catWeight.entries()].sort((a, b) => b[1] - a[1]);
   const topFacets = sortedCats.slice(0, 2).map(([c]) => c.toLowerCase());
-  const facetText = topFacets.length ? topFacets.join(" + ") : "straight solvent";
+  const facetText = topFacets.length ? topFacets.join(" + ") : "odorless carrier only";
 
   const flags = [];
   let needsAdjustment = false;
@@ -825,6 +847,7 @@ function buildHonestScentReport() {
     const meta = CATALOG.find(c => c.name === name);
     const pct = (active / total) * 100;
     const n = name.toLowerCase();
+    const isAirySafe = n === "iso e super" || n === "ambrox super";
 
     if (n.includes("pinene") && (active >= 15 || (meta && meta.overdosePct != null && pct > meta.overdosePct))) {
       needsAdjustment = true;
@@ -838,10 +861,10 @@ function buildHonestScentReport() {
     } else if (n.includes("indole") && (meta && meta.overdosePct != null && pct > meta.overdosePct)) {
       needsAdjustment = true;
       flags.push(`Serious presence from ${name} (${pct.toFixed(2)}%)—pulling it back slightly usually keeps the richness while making it easier to wear.`);
-    } else if (active >= 25 && (!meta || meta.category !== "Solvent")) {
+    } else if (active >= 25 && !isAirySafe) {
       needsAdjustment = true;
       flags.push(`Hefty pour of ${name} (${active.toFixed(1)}g)—it's acting as the main star and pushing accents backstage.`);
-    } else if (meta && meta.overdosePct != null && pct > meta.overdosePct) {
+    } else if (!isAirySafe && meta && meta.overdosePct != null && pct > meta.overdosePct) {
       needsAdjustment = true;
       flags.push(`Quick note: ${name} is at ${pct.toFixed(2)}%, which can tip toward ${meta.overdoseNote}.`);
     }
@@ -924,7 +947,7 @@ function renderStackMeter(total) {
 }
 
 function renderChips() {
-  el("chipBar").innerHTML = CATEGORIES.map(c => `<button class="chip ${state.category === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+  el("chipBar").innerHTML = CATEGORIES.map(c => `<button type="button" class="chip ${state.category === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
   el("chipBar").querySelectorAll(".chip").forEach(b => b.onclick = () => { state.category = b.dataset.cat; renderChips(); renderCatalog(); });
 }
 
@@ -942,8 +965,16 @@ function renderCatalog() {
 function renderSelected() {
   const i = CATALOG.find(x => x.id === state.selectedId);
   if (!i) return;
+  const isSolvent = i.category === "Solvent";
+  const dilInput = el("dilutionInput");
+  if (isSolvent) dilInput.value = "100";
+  dilInput.disabled = state.busy || isSolvent;
   el("selectedLabel").textContent = `Selected: ${i.name}`;
-  el("selectedMeta").textContent = i.groupKey ? `$${i.price.toFixed(2)}/g · Grp ≤${GROUP_CAPS[i.groupKey].maxPct}%` : (i.ifraMaxPct != null ? `$${i.price.toFixed(2)}/g · Max ${i.ifraMaxPct}%` : `$${i.price.toFixed(2)}/g`);
+  el("selectedMeta").textContent = isSolvent
+    ? `$${i.price.toFixed(2)}/g · Odorless diluent`
+    : i.groupKey
+      ? `$${i.price.toFixed(2)}/g · Grp ≤${GROUP_CAPS[i.groupKey].maxPct}%`
+      : (i.ifraMaxPct != null ? `$${i.price.toFixed(2)}/g · Max ${i.ifraMaxPct}%` : `$${i.price.toFixed(2)}/g`);
   el("stage").style.setProperty("--drop-color", i.tint);
 }
 
@@ -957,7 +988,7 @@ function updateBeaker() {
   let cursor = 0;
   const stops = state.layers.map((l, idx) => {
     const share = (l.amount / total) * 100, mid = cursor + share * 0.5;
-    const [r, g, b] = hexToRgb(l.tint), alpha = l.dilution < 100 ? Math.max(0.35, l.dilution / 100) : 0.92;
+    const [r, g, b] = hexToRgb(l.tint), alpha = l.category === "Solvent" ? 0.25 : (l.dilution < 100 ? Math.max(0.35, l.dilution / 100) : 0.92);
     cursor += share;
     const col = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
     return `${idx === 0 ? col + " 0%, " : ""}${col} ${mid.toFixed(2)}%${idx === state.layers.length - 1 ? ", " + col + " 100%" : ""}`;
@@ -977,7 +1008,8 @@ function renderLedger() {
   body.innerHTML = state.layers.map((l, idx) => {
     const bad = flaggedNames.has(l.name) || (l.groupKey && flaggedGroups.has(l.groupKey));
     const barColor = PALETTE_OVERRIDE[idx % PALETTE_OVERRIDE.length];
-    return `<div class="ledger-row"><div><span class="swatch" style="background:${barColor}"></span> ${l.name} ${bad ? `<span class="badge-fail">[IFRA!]</span>` : ""}</div><div class="ledger-sub">${l.amount.toFixed(2)}g (${((l.amount / total) * 100).toFixed(1)}%) · ${l.dilution}% dil</div></div><div>$${l.cost.toFixed(2)}</div><button class="remove-btn" data-idx="${idx}">×</button></div>`;
+    const dilText = l.category === "Solvent" ? "solvent" : `${l.dilution}% dil`;
+    return `<div class="ledger-row"><div><span class="swatch" style="background:${barColor}"></span> ${l.name} ${bad ? `<span class="badge-fail">[IFRA!]</span>` : ""}</div><div class="ledger-sub">${l.amount.toFixed(2)}g (${((l.amount / total) * 100).toFixed(1)}%) · ${dilText}</div></div><div>$${l.cost.toFixed(2)}</div><button type="button" class="remove-btn" data-idx="${idx}">×</button></div>`;
   }).join("");
   body.querySelectorAll(".remove-btn").forEach(b => b.onclick = () => { state.layers.splice(Number(b.dataset.idx), 1); updateBeaker(); renderLedger(); });
 }
@@ -1008,14 +1040,29 @@ function animateMix(onComplete) {
 }
 
 function addMaterial(item, amount, dilution) {
-  if (state.busy) return;
+  if (!item || state.busy) return;
   const total = getTotalGrams();
   if (isNaN(amount) || amount <= 0) return showToast("Enter a valid weight.", "alert");
   if (isNaN(dilution) || dilution <= 0 || dilution > 100) return showToast("Dilution must be 0.1–100%.", "alert");
   if (total + amount > 100.001) return showToast(`100g max. Free: ${(100 - total).toFixed(2)}g`, "alert");
-  const cand = { name: item.name, category: item.category, groupKey: item.groupKey, tint: item.tint, amount, dilution, cost: amount * (dilution / 100) * item.price };
+  const isSolvent = item.category === "Solvent";
+  const effectiveDil = isSolvent ? 100 : dilution;
+  const cand = {
+    name: item.name,
+    category: item.category,
+    groupKey: item.groupKey,
+    tint: item.tint,
+    amount,
+    dilution: effectiveDil,
+    cost: isSolvent ? amount * item.price : amount * (effectiveDil / 100) * item.price
+  };
   const bad = evaluateIfra(cand).violations.find(v => (!v.isGroup && v.name === item.name) || (v.isGroup && v.key === item.groupKey));
-  if (bad && !confirm(`IFRA Cat. 4 Warning: ${bad.name} would hit ${bad.pct.toFixed(3)}% (max ${bad.max}%). Pour anyway?`)) return showToast("Cancelled.", "warn");
+  if (bad) {
+    setButtonsBusy(true);
+    const ok = confirm(`IFRA Cat. 4 Warning: ${bad.name} would hit ${bad.pct.toFixed(3)}% (max ${bad.max}%). Pour anyway?`);
+    setButtonsBusy(false);
+    if (!ok) return showToast("Cancelled.", "warn");
+  }
   showToast(`Pipetting ${amount.toFixed(2)}g ${item.name}...`);
   animatePour(item.tint, () => { state.layers.push(cand); state.mixed = false; updateBeaker(); renderLedger(); showToast(`Added ${amount.toFixed(2)}g ${item.name}.`, bad ? "alert" : "info"); });
 }
@@ -1035,7 +1082,7 @@ function exportFormulaTxt() {
     "",
     "INGREDIENTS:"
   ].filter(Boolean);
-  state.layers.forEach((l, i) => lines.push(`${i + 1}. ${l.name} — ${l.amount.toFixed(2)}g (${((l.amount / total) * 100).toFixed(2)}%) @ ${l.dilution}% dil | $${l.cost.toFixed(2)}`));
+  state.layers.forEach((l, i) => lines.push(`${i + 1}. ${l.name} — ${l.amount.toFixed(2)}g (${((l.amount / total) * 100).toFixed(2)}%) @ ${l.category === "Solvent" ? "solvent" : l.dilution + "% dil"} | $${l.cost.toFixed(2)}`));
   const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1057,7 +1104,7 @@ el("searchInput").oninput = e => { state.search = e.target.value; renderCatalog(
 el("pourBtn").onclick = () => addMaterial(CATALOG.find(x => x.id === state.selectedId), parseFloat(el("amountInput").value), parseFloat(el("dilutionInput").value));
 el("topAlcoholBtn").onclick = () => { const rem = +(100 - getTotalGrams()).toFixed(2); if (rem <= 0) return showToast("Beaker full.", "warn"); addMaterial(CATALOG.find(x => x.name.includes("Perfumer's Alcohol")), rem, 100); };
 el("mixBtn").onclick = () => { if (!state.layers.length) return showToast("Nothing to mix.", "warn"); animateMix(() => showToast("Formula homogenized — scent readout updated.")); };
-el("resetBtn").onclick = () => { state.layers = []; state.mixed = false; updateBeaker(); renderLedger(); showToast("Beaker cleared."); };
+el("resetBtn").onclick = () => { if (state.busy) return; state.layers = []; state.mixed = false; state.lastReport = null; updateBeaker(); renderLedger(); showToast("Beaker cleared."); };
 el("exportBtn").onclick = exportFormulaTxt;
 
 renderChips(); renderCatalog(); renderSelected(); updateBeaker(); renderLedger();
