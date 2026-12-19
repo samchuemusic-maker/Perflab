@@ -1,554 +1,1066 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Apothecary Lab PRO</title>
-  <style>
-    :root {
-      --bg-dark: #181411;
-      --shelf-wood: #2d221a;
-      --shelf-edge: #463528;
-      --amber-light: #e08e2b;
-      --amber-mid: #a85614;
-      --amber-dark: #4f2306;
-      --text-main: #f3e9dc;
-      --text-muted: #b09e8d;
-      --accent: #d4a373;
-      --danger: #e07a5f;
-      --good: #81b29a;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Apothecary Lab PRO</title>
+<style>
+  :root {
+    --bg-panel: rgba(20, 13, 9, 0.94);
+    --brass: #c59f59;
+    --brass-light: #e7c98a;
+    --brass-dim: #7b602f;
+    --parchment: #ede2cf;
+    --muted: #b7a58f;
+    --danger: #d95d4a;
+    --warn: #e0a446;
+    --ok: #78b37b;
+    --border: rgba(197, 159, 89, 0.28);
+  }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-    body {
-      background: var(--bg-dark);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
+  body {
+    margin: 0;
+    padding: 8px 8px 32px;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--parchment);
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(235, 188, 108, 0.16), transparent 55%),
+      linear-gradient(180deg, #160f0b 0%, #0b0705 100%);
+    display: flex;
+    justify-content: center;
+  }
 
-    /* Lo-fi Background Shelves + Digital Amber Apothecary Bottles */
-    .lab-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      display: grid;
-      grid-template-rows: repeat(3, 1fr);
-      padding: 24px 0 80px;
-      opacity: 0.72;
-    }
+  .app {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(175deg, rgba(38, 26, 20, 0.96) 0%, rgba(19, 13, 10, 0.98) 100%);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+  }
 
-    .shelf-row {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-evenly;
-      padding: 0 16px 12px;
-      border-bottom: 10px solid var(--shelf-wood);
-      box-shadow: 0 4px 0 var(--shelf-edge), 0 10px 20px rgba(0, 0, 0, 0.55);
-    }
+  .header {
+    text-align: center;
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(197, 159, 89, 0.25);
+  }
 
-    .bottle {
-      position: relative;
-      flex: 0 0 34px;
-      height: 64px;
-      border-radius: 8px 8px 4px 4px;
-      background: linear-gradient(
-        90deg,
-        var(--amber-dark) 0%,
-        var(--amber-mid) 35%,
-        var(--amber-light) 55%,
-        var(--amber-mid) 75%,
-        var(--amber-dark) 100%
-      );
-      border: 1px solid rgba(255, 200, 130, 0.35);
-      box-shadow: inset 0 -10px 16px rgba(0, 0, 0, 0.45);
-    }
+  .header h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #f5dfb0 0%, #c59f59 65%, #8a682d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
-    .bottle.tall { flex-basis: 30px; height: 82px; }
-    .bottle.wide { flex-basis: 46px; height: 54px; border-radius: 10px 10px 4px 4px; }
+  .header p {
+    margin: 2px 0 0;
+    font-size: 0.63rem;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
 
-    .bottle::before {
-      content: "";
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 11px;
-      background: #1a120d;
-      border-radius: 3px 3px 0 0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
+  .ifra-banner {
+    padding: 6px 9px;
+    border-radius: 7px;
+    margin-bottom: 8px;
+    font-family: sans-serif;
+    font-size: 0.69rem;
+    border: 1px solid rgba(120, 179, 123, 0.4);
+    background: rgba(120, 179, 123, 0.14);
+    color: #cbe7cc;
+  }
 
-    .bottle::after {
-      content: "";
-      position: absolute;
-      top: 44%;
-      left: 12%;
-      right: 12%;
-      height: 26%;
-      background: rgba(243, 233, 220, 0.78);
-      border-radius: 2px;
-      box-shadow: inset 0 0 0 1px rgba(60, 40, 20, 0.25);
-    }
+  .ifra-banner.alert {
+    border-color: rgba(217, 93, 74, 0.85);
+    background: rgba(217, 93, 74, 0.24);
+    color: #ffd3cc;
+  }
 
-    /* Main Foreground App */
-    .app {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
-      display: grid;
-      gap: 14px;
-    }
+  .ratio-bar {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    margin-bottom: 8px;
+    font-family: sans-serif;
+  }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      background: rgba(28, 22, 18, 0.78);
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 12px;
-      backdrop-filter: blur(4px);
-    }
+  .ratio-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; margin-bottom: 5px; }
+  .ratio-tier { padding: 2px 7px; border-radius: 99px; background: rgba(197, 159, 89, 0.2); color: var(--brass-light); font-weight: bold; font-size: 0.61rem; }
+  .ratio-track { width: 100%; height: 7px; border-radius: 99px; overflow: hidden; background: #100b08; display: flex; border: 1px solid #35271f; }
+  .ratio-extract { height: 100%; width: 0%; background: linear-gradient(90deg, #b58c42, #e7c98a); transition: width 0.35s ease; }
+  .ratio-solvent { height: 100%; width: 0%; background: linear-gradient(90deg, #5d7b8c, #99b8c9); transition: width 0.35s ease; }
+  .ratio-legend { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); margin-top: 4px; }
 
-    header h1 {
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-    }
+  /* BENCH STAGE */
+  .stage {
+    position: relative;
+    height: 238px;
+    border-radius: 10px;
+    background: #0d0806;
+    border: 1px solid rgba(197, 159, 89, 0.34);
+    box-shadow: inset 0 10px 24px rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 18px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
 
-    .grade-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: #3a2e25;
-      color: var(--accent);
-    }
+  .organ-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(180deg, rgba(12, 8, 6, 0.35) 0%, rgba(12, 8, 6, 0.14) 48%, rgba(12, 8, 6, 0.74) 100%),
+      url('organ.jpg'),
+      repeating-linear-gradient(180deg, transparent 0px, transparent 34px, rgba(24, 14, 9, 0.94) 34px, rgba(64, 41, 27, 0.9) 40px, rgba(197, 159, 89, 0.22) 41px, transparent 42px),
+      radial-gradient(ellipse at 50% 24%, rgba(255, 206, 130, 0.18), rgba(14, 9, 6, 0.9) 72%);
+    background-size: cover;
+    background-position: center 42%;
+    z-index: 0;
+    pointer-events: none;
+  }
 
-    .panel {
-      background: rgba(28, 22, 18, 0.78);
-      border: 1px solid rgba(212, 163, 115, 0.2);
-      border-radius: 12px;
-      padding: 14px;
-      backdrop-filter: blur(4px);
-    }
+  .bench-row {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    z-index: 4;
+  }
 
-    .organ-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
+  .beaker-shadow { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 150px; height: 18px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.4) 58%, transparent 78%); filter: blur(2px); z-index: 2; pointer-events: none; }
 
-    .ing-btn {
-      background: #2b221c;
-      color: var(--text-main);
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 8px;
-      padding: 10px 8px;
-      text-align: left;
-      cursor: pointer;
-      touch-action: manipulation;
-      user-select: none;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
-    }
+  .pipette { position: absolute; top: -112px; left: 50%; transform: translateX(-50%); width: 20px; height: 108px; z-index: 12; pointer-events: none; transition: top 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+  .pipette.active { top: 3px; }
+  .pipette-bulb { width: 20px; height: 26px; border-radius: 10px 10px 4px 4px; background: linear-gradient(90deg, #1b1715, #5c4b41 38%, #161210); border: 1px solid #756256; margin: 0 auto; transition: transform 0.25s ease; }
+  .pipette.squeezing .pipette-bulb { transform: scaleX(0.72) scaleY(1.08); }
+  .pipette-collar { width: 14px; height: 5px; margin: 0 auto; background: linear-gradient(90deg, #7d602f, #f0d494, #7d602f); border-radius: 2px; }
+  .pipette-glass { position: relative; width: 8px; height: 58px; margin: 0 auto; background: linear-gradient(90deg, rgba(255,255,255,0.38), rgba(255,255,255,0.07) 55%, rgba(255,255,255,0.28)); border-left: 1px solid rgba(255,255,255,0.48); border-right: 1px solid rgba(255,255,255,0.28); overflow: hidden; }
+  .pipette-liquid { position: absolute; bottom: 0; left: 0; right: 0; height: 82%; background: var(--drop-color, #d4a85f); transition: height 0.65s ease; }
+  .pipette.squeezing .pipette-liquid { height: 6%; }
+  .pipette-tip { width: 5px; height: 18px; margin: 0 auto; clip-path: polygon(0 0, 100% 0, 65% 100%, 35% 100%); background: linear-gradient(90deg, rgba(255,255,255,0.45), rgba(255,255,255,0.12)); }
 
-    .ing-btn.selected {
-      border-color: var(--accent);
-      background: #3d3027;
-    }
+  .stream { position: absolute; top: 107px; left: 50%; transform: translateX(-50%); width: 3.5px; height: 0; border-radius: 3px; background: var(--drop-color, #d4a85f); opacity: 0; z-index: 6; pointer-events: none; }
+  .stream.pouring { animation: pourStream 0.72s ease-in forwards; }
+  @keyframes pourStream { 0% { height: 0; opacity: 0.95; top: 107px; } 30% { height: 104px; opacity: 0.95; top: 107px; } 78% { height: 104px; opacity: 0.85; top: 107px; } 100% { height: 0; opacity: 0; top: 211px; } }
 
-    .ing-btn:active {
-      transform: scale(0.97);
-    }
+  .droplet { position: absolute; left: 50%; top: 109px; width: 7px; height: 10px; margin-left: -3.5px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: var(--drop-color, #d4a85f); opacity: 0; z-index: 7; pointer-events: none; }
+  .droplet.fall { animation: dropFall 0.45s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards; }
+  @keyframes dropFall { 0% { transform: translateY(0) scale(0.8); opacity: 1; } 85% { transform: translateY(98px) scale(1.1, 1.35); opacity: 1; } 100% { transform: translateY(108px) scale(1.7, 0.4); opacity: 0; } }
 
-    .ing-name {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
+  .stir-rod { position: absolute; top: -140px; left: 50%; transform: translateX(-50%) rotate(0deg); transform-origin: top center; width: 6px; height: 148px; z-index: 11; pointer-events: none; opacity: 0; display: flex; flex-direction: column; align-items: center; }
+  .stir-knob { width: 16px; height: 10px; border-radius: 6px; background: linear-gradient(90deg, #7d602f, #f0d494, #7d602f); border: 1px solid #f7e4b5; }
+  .stir-shaft { width: 3.5px; flex: 1; border-radius: 3px; background: linear-gradient(90deg, rgba(255,255,255,0.72), rgba(197,159,89,0.9), rgba(255,255,255,0.45)); }
+  .stir-paddle { width: 20px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, #8c6a32, #e7c98a, #8c6a32); margin-top: -2px; }
+  .stir-rod.stirring { opacity: 1; animation: rodStir 1.95s ease-in-out forwards; }
+  @keyframes rodStir { 0% { top: -140px; transform: translateX(-50%) rotate(0deg); opacity: 1; } 16% { top: 48px; transform: translateX(-50%) rotate(-12deg); opacity: 1; } 32% { top: 52px; transform: translateX(calc(-50% + 12px)) rotate(14deg); } 48% { top: 50px; transform: translateX(calc(-50% - 12px)) rotate(-14deg); } 64% { top: 52px; transform: translateX(calc(-50% + 10px)) rotate(12deg); } 80% { top: 48px; transform: translateX(-50%) rotate(0deg); opacity: 1; } 100% { top: -140px; transform: translateX(-50%) rotate(0deg); opacity: 0; } }
 
-    .ing-meta {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+  .beaker-wrap { position: relative; width: 132px; height: 146px; z-index: 4; }
+  .beaker-rim { position: absolute; top: -7px; left: -4px; right: -4px; height: 13px; border-radius: 50%; background: linear-gradient(90deg, rgba(255,255,255,0.45), rgba(255,255,255,0.08) 45%, rgba(255,255,255,0.38)); border: 1.5px solid rgba(255,255,255,0.52); z-index: 9; pointer-events: none; }
+  .beaker { position: relative; width: 100%; height: 100%; border-left: 2px solid rgba(255,255,255,0.38); border-right: 2px solid rgba(255,255,255,0.26); border-bottom: 3.5px solid rgba(255,255,255,0.45); border-radius: 0 0 18px 18px; background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 22%, rgba(255,255,255,0.01) 52%, rgba(255,255,255,0.05) 84%, rgba(255,255,255,0.18) 100%); overflow: hidden; box-shadow: inset 0 -10px 18px rgba(0,0,0,0.45); }
+  .beaker-ticks { position: absolute; inset: 12px 8px 10px 8px; z-index: 8; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; }
+  .tick { display: flex; align-items: center; gap: 3px; font-family: sans-serif; font-size: 8px; color: rgba(255,255,255,0.52); text-shadow: 0 1px 2px rgba(0,0,0,0.9); }
+  .tick::before { content: ""; width: 9px; height: 1px; background: rgba(255,255,255,0.48); }
+  .beaker-gloss { position: absolute; top: 6px; bottom: 10px; left: 9px; width: 12px; border-radius: 10px; background: linear-gradient(90deg, rgba(255,255,255,0.32), transparent); z-index: 8; pointer-events: none; }
 
-    .stats-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      margin-bottom: 10px;
-      color: var(--text-muted);
-    }
+  .stack-meter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-family: sans-serif;
+  }
+  .stack-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .stack-track {
+    position: relative;
+    width: 22px;
+    height: 146px;
+    border-radius: 5px;
+    border: 1px solid rgba(197, 159, 89, 0.5);
+    background: rgba(10, 7, 5, 0.9);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .stack-segment {
+    width: 100%;
+    flex: 0 0 auto;
+    border-top: 1px solid rgba(10, 7, 5, 0.85);
+  }
+  .stack-pct {
+    font-size: 0.62rem;
+    color: var(--brass-light);
+    font-weight: bold;
+  }
 
-    .bar-wrap {
-      display: grid;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+  .liquid { position: absolute; bottom: 0; left: 0; right: 0; height: 0%; transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1); border-radius: 0 0 15px 15px; overflow: hidden; }
+  .liquid-layered, .liquid-blended { position: absolute; inset: 0; transition: opacity 1.45s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .liquid-layered { opacity: 1; z-index: 1; }
+  .liquid-blended { opacity: 0; z-index: 2; }
+  .liquid.is-mixed .liquid-layered { opacity: 0; }
+  .liquid.is-mixed .liquid-blended { opacity: 1; }
+  .liquid.mixing { animation: swirlBlend 1.95s ease-in-out; }
+  @keyframes swirlBlend { 0% { filter: blur(0px); } 45% { filter: blur(5px) brightness(1.18); } 100% { filter: blur(0px); } }
 
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-    }
+  .vortex { position: absolute; inset: 10%; border-radius: 50%; border: 2px dashed rgba(255,255,255,0.45); opacity: 0; pointer-events: none; z-index: 5; }
+  .vortex.spin { animation: vortexSpin 1.85s ease-in-out forwards; }
+  @keyframes vortexSpin { 0% { opacity: 0; transform: scale(0.35) rotate(0deg); } 25% { opacity: 0.85; } 100% { opacity: 0; transform: scale(1.15) rotate(720deg); } }
 
-    .bar {
-      height: 8px;
-      background: #14100d;
-      border-radius: 999px;
-      overflow: hidden;
-    }
+  .ripple { position: absolute; top: 1px; left: 50%; transform: translateX(-50%) scale(0.2); width: 84%; height: 9px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.65); opacity: 0; pointer-events: none; z-index: 6; }
+  .ripple.pop { animation: rippleOut 0.55s ease-out forwards; }
+  @keyframes rippleOut { 0% { transform: translateX(-50%) scale(0.15); opacity: 0.85; } 100% { transform: translateX(-50%) scale(1.1); opacity: 0; } }
 
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      transition: width 0.2s ease;
-    }
+  .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 9px; padding: 10px; margin-bottom: 8px; }
+  .selected-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-family: sans-serif; font-size: 0.69rem; color: var(--brass-light); }
+  .selected-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .sound-btn { background: #1a130e; border: 1px solid #4e3b2f; color: var(--brass-light); border-radius: 5px; padding: 2px 6px; font-size: 0.62rem; cursor: pointer; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  label { display: block; font-family: sans-serif; font-size: 0.6rem; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  input[type="text"], input[type="number"] { width: 100%; padding: 8px 9px; border-radius: 6px; border: 1px solid #4e3b2f; background: #100b08; color: var(--parchment); font-size: 0.85rem; font-family: sans-serif; outline: none; }
 
-    .feedback-box {
-      background: #1f1915;
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      line-height: 1.4;
-      border-radius: 0 6px 6px 0;
-    }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .btn { border: 1px solid var(--brass-dim); border-radius: 7px; padding: 9px 5px; font-family: sans-serif; font-size: 0.68rem; font-weight: bold; letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-pour { background: linear-gradient(180deg, #e0bd75 0%, #b58c42 100%); color: #18100b; border-color: #f0d394; }
+  .btn-mix { background: #2b2019; color: var(--brass-light); }
+  .btn-reset { background: #231412; color: #e29d93; border-color: #5d302a; }
+  .btn-solvent, .btn-export { width: 100%; margin-top: 6px; background: #1b1715; color: var(--parchment); border: 1px solid #4e3b2f; }
+  .btn-export { border-color: rgba(197, 159, 89, 0.55); color: var(--brass-light); }
+  .toast { min-height: 15px; margin-top: 5px; font-family: sans-serif; font-size: 0.69rem; text-align: center; color: var(--brass-light); }
 
-    .status-line {
-      font-size: 0.78rem;
-      color: var(--good);
-      min-height: 1.1em;
-      margin-top: 8px;
-    }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+  .stat { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 7px; padding: 6px 3px; text-align: center; }
+  .stat-label { font-family: sans-serif; font-size: 0.54rem; letter-spacing: 0.5px; color: var(--muted); text-transform: uppercase; }
+  .stat-value { font-size: 0.82rem; color: var(--brass-light); font-weight: bold; }
+  .stat-value.ok { color: var(--ok); }
+  .stat-value.alert { color: var(--danger); }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
+  .scent-card {
+    background: linear-gradient(160deg, rgba(44, 30, 20, 0.94), rgba(18, 12, 8, 0.96));
+    border: 1px solid rgba(231, 201, 138, 0.45);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    font-family: sans-serif;
+  }
+  .scent-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .scent-title { font-size: 0.72rem; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; color: var(--brass-light); }
+  .scent-verdict { font-size: 0.62rem; padding: 2px 6px; border-radius: 99px; background: rgba(120, 179, 123, 0.2); color: #cbe7cc; }
+  .scent-verdict.warn { background: rgba(224, 164, 70, 0.22); color: #f6dcab; }
+  .scent-verdict.alert { background: rgba(217, 93, 74, 0.26); color: #ffd3cc; }
+  .scent-body { font-size: 0.74rem; line-height: 1.4; color: var(--parchment); }
+  .scent-flags { margin-top: 5px; font-size: 0.69rem; line-height: 1.4; color: #f2cf9e; }
 
-    .dose-group {
-      display: inline-flex;
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 8px;
-      overflow: hidden;
-    }
+  .chips { display: flex; gap: 5px; overflow-x: auto; padding: 7px 0 5px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; padding: 4px 9px; border-radius: 99px; border: 1px solid #4a372b; background: #120c09; color: var(--muted); font-family: sans-serif; font-size: 0.65rem; cursor: pointer; }
+  .chip.active { background: var(--brass); color: #16100b; font-weight: bold; }
 
-    .dose-btn {
-      background: #241c17;
-      color: var(--text-muted);
-      border: none;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
+  .catalog-list { max-height: 152px; overflow-y: auto; border: 1px solid #35271f; border-radius: 6px; background: #0f0a08; margin-top: 5px; }
+  .catalog-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 9px; border-bottom: 1px solid #231914; cursor: pointer; font-family: sans-serif; font-size: 0.76rem; }
+  .catalog-item:last-child { border-bottom: none; }
+  .catalog-item.selected { background: rgba(197, 159, 89, 0.2); color: var(--brass-light); }
+  .item-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.28); }
+  .item-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ifra-tag { margin-left: 5px; padding: 1px 4px; border-radius: 4px; font-size: 0.6rem; background: rgba(224, 164, 70, 0.2); color: var(--warn); }
 
-    .dose-btn.active {
-      background: #4a382c;
-      color: var(--text-main);
-      font-weight: 700;
-    }
-
-    .btn-pour {
-      background: var(--accent);
-      color: #181411;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: #3a2e25;
-      color: var(--text-main);
-      border: 1px solid rgba(212, 163, 115, 0.25);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-  </style>
+  .ledger-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(197, 159, 89, 0.25); padding-bottom: 5px; margin-bottom: 6px; }
+  .ledger-head h2 { margin: 0; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--brass-light); }
+  .ledger-empty { font-family: sans-serif; font-size: 0.74rem; color: var(--muted); text-align: center; padding: 10px 0; }
+  .ledger-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid #281e18; font-family: sans-serif; font-size: 0.74rem; }
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-sub { font-size: 0.63rem; color: var(--muted); }
+  .badge-fail { color: var(--danger); font-weight: bold; }
+  .remove-btn { background: none; border: 1px solid #4e312c; color: #d78a7f; border-radius: 5px; padding: 2px 6px; font-size: 0.68rem; cursor: pointer; }
+</style>
 </head>
 <body>
+<div class="app">
+  <div class="header">
+    <h1>Apothecary Lab PRO</h1>
+    <p>100g Formulation Bench</p>
+  </div>
 
-  <!-- Lo-fi Background Shelves with Amber Apothecary Bottles -->
-  <div class="lab-backdrop" aria-hidden="true">
-    <div class="shelf-row">
-      <div class="bottle tall"></div>
-      <div class="bottle wide"></div>
-      <div class="bottle"></div>
-      <div class="bottle tall"></div>
-      <div class="bottle wide"></div>
+  <div class="ifra-banner" id="ifraBanner">
+    <span id="ifraText">IFRA Cat. 4 (Bench): Ready — no restricted overages.</span>
+  </div>
+
+  <div class="ratio-bar">
+    <div class="ratio-top">
+      <span>Extract / Solvent Ratio</span>
+      <span class="ratio-tier" id="ratioTier">Empty</span>
     </div>
-    <div class="shelf-row">
-      <div class="bottle wide"></div>
-      <div class="bottle tall"></div>
-      <div class="bottle"></div>
-      <div class="bottle tall"></div>
-      <div class="bottle"></div>
+    <div class="ratio-track">
+      <div class="ratio-extract" id="ratioExtractBar"></div>
+      <div class="ratio-solvent" id="ratioSolventBar"></div>
     </div>
-    <div class="shelf-row">
-      <div class="bottle"></div>
-      <div class="bottle wide"></div>
-      <div class="bottle tall"></div>
-      <div class="bottle"></div>
-      <div class="bottle wide"></div>
+    <div class="ratio-legend">
+      <span id="ratioExtractText">Extract: 0.0% (0.00g)</span>
+      <span id="ratioSolventText">Solvent: 0.0% (0.00g)</span>
     </div>
   </div>
 
-  <div class="app">
-    <header>
-      <h1>Apothecary Lab PRO</h1>
-      <span id="gradeBadge" class="grade-badge">Empty Beaker</span>
-    </header>
-
-    <section class="panel">
-      <div class="stats-row">
-        <span>Total: <strong id="totalGrams">0.0</strong>g</span>
-        <span>Active Conc: <strong id="activeConc">0%</strong></span>
-        <span>Solvents: <strong id="solventPct">0%</strong></span>
-      </div>
-
-      <div class="bar-wrap">
-        <div>
-          <div class="bar-label"><span>Top</span><span id="topPct">0%</span></div>
-          <div class="bar"><div id="topBar" class="bar-fill" style="background:#f2cc8f;"></div></div>
+  <div class="stage" id="stage">
+    <div class="organ-bg"></div>
+    <div class="pipette" id="pipette">
+      <div class="pipette-bulb"></div>
+      <div class="pipette-collar"></div>
+      <div class="pipette-glass"><div class="pipette-liquid" id="pipetteLiquid"></div></div>
+      <div class="pipette-tip"></div>
+    </div>
+    <div class="stream" id="stream"></div>
+    <div class="droplet" id="droplet"></div>
+    <div class="stir-rod" id="stirRod">
+      <div class="stir-knob"></div>
+      <div class="stir-shaft"></div>
+      <div class="stir-paddle"></div>
+    </div>
+    <div class="bench-row">
+      <div class="beaker-wrap">
+        <div class="beaker-rim"></div>
+        <div class="beaker">
+          <div class="liquid" id="liquid">
+            <div class="liquid-layered" id="liquidLayered"></div>
+            <div class="liquid-blended" id="liquidBlended"></div>
+            <div class="vortex" id="vortex"></div>
+            <div class="ripple" id="ripple"></div>
+          </div>
+          <div class="beaker-gloss"></div>
+          <div class="beaker-ticks">
+            <div class="tick">100g</div>
+            <div class="tick">75</div>
+            <div class="tick">50</div>
+            <div class="tick">25</div>
+          </div>
         </div>
-        <div>
-          <div class="bar-label"><span>Heart</span><span id="heartPct">0%</span></div>
-          <div class="bar"><div id="heartBar" class="bar-fill" style="background:#81b29a;"></div></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>Base</span><span id="basePct">0%</span></div>
-          <div class="bar"><div id="baseBar" class="bar-fill" style="background:#d4a373;"></div></div>
-        </div>
       </div>
-
-      <div id="feedbackBox" class="feedback-box">
-        Tap a material to select it, pick a dose, and hit Pour (or double-tap/tap quick-pour). Solvents (DPG, Alcohol) dilute impact without adding scent.
+      <div class="stack-meter" title="Hard-edged breakdown of each material in the beaker">
+        <div class="stack-label">Mix</div>
+        <div class="stack-track" id="stackTrack"></div>
+        <div class="stack-pct" id="stackPct">0%</div>
       </div>
-      <div id="statusLine" class="status-line"></div>
-
-      <div class="actions">
-        <div class="dose-group" role="group" aria-label="Pour amount">
-          <button type="button" class="dose-btn" data-dose="0.1" onclick="setDose(0.1)">0.1g</button>
-          <button type="button" class="dose-btn active" data-dose="0.5" onclick="setDose(0.5)">0.5g</button>
-          <button type="button" class="dose-btn" data-dose="1.0" onclick="setDose(1.0)">1.0g</button>
-        </div>
-        <button id="pourBtn" type="button" class="btn-pour" onclick="pourSelected()">Pour Iso E Super (+0.5g)</button>
-        <button type="button" class="btn-secondary" onclick="clearBeaker()">Clear Beaker</button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <h2 style="font-size:0.9rem; color:var(--accent);">Perfumer's Organ</h2>
-      <div id="organGrid" class="organ-grid"></div>
-    </section>
+    </div>
+    <div class="beaker-shadow"></div>
   </div>
 
-  <script>
-    // 1. Web Audio Droplet SFX (sine pitch sweep)
-    let audioCtx = null;
-    function playDropletSound() {
-      try {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === "suspended") audioCtx.resume();
+  <div class="panel">
+    <div class="selected-bar">
+      <span id="selectedLabel">Selected: —</span>
+      <div class="selected-right">
+        <span id="selectedMeta">$0.00/g</span>
+        <button type="button" class="sound-btn" id="soundBtn">Drop SFX: On</button>
+      </div>
+    </div>
+    <div class="row-2">
+      <div><label for="amountInput">Amount (g)</label><input type="number" id="amountInput" min="0.01" max="100" step="0.1" value="5"></div>
+      <div><label for="dilutionInput">Dilution (%)</label><input type="number" id="dilutionInput" min="0.1" max="100" step="0.1" value="100"></div>
+    </div>
+    <button class="btn btn-solvent" id="topAlcoholBtn">Top Up Remaining with Perfumer's Alcohol</button>
+    <div class="btn-row">
+      <button class="btn btn-pour" id="pourBtn">Pour</button>
+      <button class="btn btn-mix" id="mixBtn">Mix</button>
+      <button class="btn btn-reset" id="resetBtn">Reset</button>
+    </div>
+    <button class="btn btn-export" id="exportBtn">Save Formula (.txt)</button>
+    <div class="toast" id="toast"></div>
+  </div>
 
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+  <div class="scent-card" id="scentCard">
+    <div class="scent-head">
+      <span class="scent-title">Honest Scent Readout</span>
+      <span class="scent-verdict" id="scentVerdict">Unmixed</span>
+    </div>
+    <div class="scent-body" id="scentBody">Add materials, top up alcohol if you want a spray, and hit Mix for an honest coach-style read on your blend.</div>
+    <div class="scent-flags" id="scentFlags"></div>
+  </div>
 
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.12);
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Total Vol</div><div class="stat-value" id="statVol">0.00g</div></div>
+    <div class="stat"><div class="stat-label">Extract %</div><div class="stat-value" id="statExtract">0.0%</div></div>
+    <div class="stat"><div class="stat-label">Est. Cost</div><div class="stat-value" id="statCost">$0.00</div></div>
+    <div class="stat"><div class="stat-label">IFRA Cat.4</div><div class="stat-value ok" id="statIfra">PASS</div></div>
+  </div>
 
-        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+  <div class="panel">
+    <label for="searchInput">Search Raw Materials (<span id="countLabel">0</span>)</label>
+    <input type="text" id="searchInput" placeholder="Search PEA, DPG, Epice, Calone, Vanillin...">
+    <div class="chips" id="chipBar"></div>
+    <div class="catalog-list" id="catalogList"></div>
+  </div>
 
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.15);
-      } catch (e) {
-        // Ignore audio errors if blocked by browser policy
-      }
+  <div class="panel">
+    <div class="ledger-head"><h2>Formula Ledger</h2><span class="ledger-sub" id="ledgerCount">0 materials</span></div>
+    <div id="ledgerBody"><div class="ledger-empty">No materials in beaker yet.</div></div>
+  </div>
+</div>
+
+<script>
+const GROUP_CAPS = {
+  rose_ketones: { label: "Rose Ketones Group", maxPct: 0.043 }
+};
+
+const PALETTE_OVERRIDE = [
+  "#38bdf8", "#f97316", "#22c55e", "#e879f9", "#facc15",
+  "#14b8a6", "#f43f5e", "#818cf8", "#a3e635", "#fb7185"
+];
+
+// [name, category, hex tint, pricePerGram, maxPctOrNull, groupKeyOrNull, overdosePctOrNull, overdoseNote]
+const RAW_DATA = [
+  ["Damascenone (Pure)", "Fruity", "#c75244", 6.80, null, "rose_ketones", 0.08, "jammy rose-plum nuke"],
+  ["Damascenone 10%", "Fruity", "#c75244", 0.65, null, "rose_ketones", 0.8, "heavy stewed plum/rose"],
+  ["Beta-Damascone", "Fruity", "#c94b3b", 1.40, null, "rose_ketones", 0.15, "loud baked apple-rose"],
+  ["Alpha-Damascone", "Fruity", "#cf5d48", 0.95, null, "rose_ketones", 0.2, "over-fruity rose ketone"],
+  ["Rose Oxide (High Cis)", "Fruity", "#d9887b", 1.85, null, null, 0.4, "screaming green metallic rose"],
+  ["Beta-Damascenone", "Fruity", "#c74f3e", 2.10, null, "rose_ketones", 0.05, "nuclear blackberry-tobacco rose"],
+  ["Lemon Terpenes", "Terpenes", "#f1ea9b", 0.14, 2.0, null, 8.0, "sharp floor-cleaner lemon"],
+  ["Orange Terpenes", "Terpenes", "#e9a849", 0.11, null, null, 12.0, "sticky peel-solvent blast"],
+  ["Pine Terpenes", "Terpenes", "#6c8c58", 0.16, null, null, 8.0, "turpentine-heavy conifer"],
+  ["Alpha-Pinene", "Terpenes", "#7d9c69", 0.22, null, null, 6.0, "sharp pine resin"],
+  ["Beta-Pinene", "Terpenes", "#85a373", 0.24, null, null, 6.0, "dry resinous needles"],
+  ["D-Limonene", "Terpenes", "#f0e36d", 0.13, null, null, 15.0, "loud citrus-oil sheen"],
+  ["L-Limonene", "Terpenes", "#ebe59f", 0.18, null, null, 10.0, "fresh woody-citrus peel"],
+  ["Myrcene", "Terpenes", "#b8c474", 0.25, null, null, 5.0, "green-mango/hoppy buzz"],
+  ["Terpinolene", "Terpenes", "#c4d18a", 0.30, null, null, 4.0, "medicinal pine-lime bite"],
+  ["Camphene", "Terpenes", "#8da17c", 0.28, null, null, 4.0, "camphoraceous locker-room"],
+  ["Beta-Caryophyllene", "Terpenes", "#8a6d4b", 0.34, null, null, 6.0, "dry peppery wood-clove"],
+  ["Sabinene", "Terpenes", "#9ab574", 0.38, null, null, 4.0, "peppery-citrus sap"],
+  ["Alpha-Phellandrene", "Terpenes", "#97ab6e", 0.32, null, null, 5.0, "minty-peppery terpene"],
+  ["Beta-Phellandrene", "Terpenes", "#a1b47b", 0.35, null, null, 5.0, "herbal pine-citrus sharp"],
+  ["Delta-3-Carene", "Terpenes", "#89a471", 0.28, null, null, 4.0, "sweet lemon-pine wood"],
+  ["Gamma-Terpinene", "Terpenes", "#adc881", 0.31, null, null, 5.0, "spicy citrus oil"],
+  ["Alpha-Terpinene", "Terpenes", "#9bc27a", 0.32, null, null, 4.0, "woody-herbal citrus"],
+  ["Para-Cymene", "Terpenes", "#8eaf70", 0.26, null, null, 5.0, "chemical pine-gasoline note"],
+  ["Beta-Ocimene", "Terpenes", "#bde077", 0.65, null, null, 2.0, "fruity-herbal metallic green"],
+  ["Alpha-Ocimene", "Terpenes", "#b5db6f", 0.82, null, null, 1.5, "sweet herbal-balsam"],
+  ["Valencene", "Terpenes", "#c8d96b", 1.25, null, null, 5.0, "intense juicy orange skin"],
+  ["Bergamotene", "Terpenes", "#b3c95a", 0.95, null, null, 3.0, "peppery bergamot terpene"],
+  ["Humulene", "Terpenes", "#809c5d", 0.45, null, null, 6.0, "earthy hop-plant resin"],
+  ["Isoborneol", "Terpenes", "#abc490", 0.32, null, null, 5.0, "camphor-pine medicinal"],
+  ["Borneol", "Terpenes", "#b2cc97", 0.36, null, null, 5.0, "woody camphor blast"],
+  ["Fenchol", "Terpenes", "#91b373", 0.34, null, null, 5.0, "camphoraceous herbal pine"],
+  ["Terpineol Alpha", "Terpenes", "#bde0be", 0.18, null, null, 12.0, "laundry lye-pine"],
+  ["Terpinyl Acetate", "Terpenes", "#b3d6ba", 0.20, null, null, 10.0, "sweet herbal pine needle"],
+  ["Linalyl Acetate", "Terpenes", "#e3eae3", 0.24, null, null, null, null],
+  ["Phenylethyl Alcohol (PEA)", "Floral", "#e6dfe2", 0.14, null, null, 22.0, "loud honey-rose petal wash"],
+  ["Linalool", "Floral", "#e5e9e4", 0.14, null, null, 16.0, "airy lavender-coriander haze"],
+  ["Dihydrolinalool", "Floral", "#e3eae6", 0.16, null, null, 18.0, "clean floral-citrus lift"],
+  ["Tetrahydrolinalool", "Floral", "#e8ebe7", 0.18, null, null, 20.0, "smooth woody-lavender alcohol"],
+  ["Hedione", "Floral", "#e7ecd8", 0.24, null, null, null, null],
+  ["Hedione HC", "Floral", "#e9eee0", 0.48, null, null, null, null],
+  ["Helional", "Floral", "#d8e6dc", 0.22, null, null, 4.5, "over-sweet melon-muguet"],
+  ["Florol", "Floral", "#e2ebe4", 0.24, null, null, null, null],
+  ["Majantol", "Floral", "#e4ece6", 0.28, null, null, null, null],
+  ["Bourgeonal", "Floral", "#dde8e1", 0.26, 0.05, null, 0.5, "aggressive pollen-muguet"],
+  ["Florosa", "Floral", "#e5ece7", 0.30, null, null, null, null],
+  ["Lilyflore", "Floral", "#dedfdb", 1.80, null, null, 2.0, "powdery white-lily glare"],
+  ["Lyral (Synth/Replacer)", "Floral", "#e5e8e4", 0.32, 0.20, null, 1.0, "soapy lily-of-the-valley"],
+  ["Lilial (Replacer)", "Floral", "#e6eae5", 0.28, null, null, 1.0, "warm watery muguet"],
+  ["Cyclamen Aldehyde", "Floral", "#ebd8bf", 0.36, 0.50, null, 0.8, "green-watery melon florals"],
+  ["Rose Damascena Abs", "Floral", "#8f2436", 5.50, 0.50, null, null, null],
+  ["Rose Otto Bulgarian", "Floral", "#c97987", 18.50, 0.50, null, null, null],
+  ["Rose Centifolia Abs", "Floral", "#a8394c", 6.20, 0.50, null, null, null],
+  ["Jasmine Sambac Abs", "Floral", "#c97a2b", 4.80, 3.80, null, null, null],
+  ["Jasmine Grandiflorum Abs", "Floral", "#b86d2a", 5.20, 3.80, null, null, null],
+  ["Ylang-Ylang Extra", "Floral", "#e0c655", 0.68, 0.80, null, 3.5, "banana-rubber floral"],
+  ["Tuberose Abs", "Floral", "#c79f6a", 6.80, 0.40, null, null, null],
+  ["Lavender Maillette", "Floral", "#7f6ea8", 0.28, null, null, null, null],
+  ["Geranium Egypt", "Floral", "#a38d4c", 0.38, 2.20, null, null, null],
+  ["Geranium Bourbon Supreme", "Floral", "#a8794c", 0.55, 2.20, null, null, null],
+  ["Iris Pallida Butter", "Floral", "#cfc4b4", 24.00, null, null, null, null],
+  ["Violet Leaf Abs", "Floral", "#2b4f2b", 3.80, 0.01, null, 0.2, "green cucumber-cut grass"],
+  ["Iralia", "Floral", "#d9cfb8", 0.45, 6.80, null, null, null],
+  ["Isoraldeine 95", "Floral", "#dcd3c0", 0.28, 6.80, null, null, null],
+  ["Alpha-Isomethyl Ionone", "Floral", "#dbd4c4", 0.26, 6.80, null, null, null],
+  ["Methyl Ionone Gamma", "Floral", "#ded7c6", 0.25, 6.80, null, null, null],
+  ["Beta-Ionone", "Floral", "#dfd3b8", 0.32, null, null, null, null],
+  ["Alpha-Ionone", "Floral", "#e1d4b6", 0.34, null, null, null, null],
+  ["Methyl Naphthyl Ketone", "Floral", "#e8dbbd", 0.30, null, null, 2.0, "sweet orange-blossom candy"],
+  ["Aurantiol", "Floral", "#e6da9c", 0.58, null, null, 4.0, "sweet grape-neroli Schiff base"],
+  ["Hydroxycitronellal", "Floral", "#dde5dc", 0.20, 1.20, null, null, null],
+  ["Citronellol", "Floral", "#e8dce0", 0.16, null, null, null, null],
+  ["Geraniol", "Floral", "#e5d7cf", 0.18, null, null, null, null],
+  ["Nerol", "Floral", "#e3dacf", 0.35, null, null, null, null],
+  ["Geranyl Acetate", "Floral", "#e2dac0", 0.22, null, null, null, null],
+  ["Neryl Acetate", "Floral", "#ddd3b9", 0.38, null, null, null, null],
+  ["Citronellyl Acetate", "Floral", "#e0dad0", 0.25, null, null, null, null],
+  ["Phenylethyl Acetate", "Floral", "#e8e0da", 0.22, null, null, null, null],
+  ["Benzyl Salicylate", "Floral", "#eae5d8", 0.12, null, null, null, null],
+  ["Hexyl Salicylate", "Floral", "#eae8dd", 0.14, null, null, null, null],
+  ["Amyl Salicylate", "Floral", "#e9ece0", 0.16, null, null, null, null],
+  ["Benzyl Acetate", "Floral", "#ede9e2", 0.12, null, null, null, null],
+  ["Benzyl Alcohol", "Floral", "#eae8e4", 0.10, 5.0, null, null, null],
+  ["Indole 10%", "Floral", "#8b4a2b", 0.32, null, null, 1.5, "mothball/animalic jasmine"],
+  ["Methyl Anthranilate", "Floral", "#e8d6b5", 0.22, null, null, null, null],
+  ["Cis-Jasmone", "Floral", "#d9b86c", 1.10, null, null, null, null],
+  ["Hexyl Cinnamic Aldehyde", "Floral", "#e3d29b", 0.24, null, null, 8.0, "heavy waxy jasmine-floral"],
+  ["Honeysuckle Base", "Floral", "#e8d58b", 0.48, null, null, null, null],
+  ["Peonile (PA)", "Floral", "#e7d8dc", 0.42, null, null, 8.0, "bright peony-geranium wash"],
+  ["Rosalva (PA)", "Floral", "#e8cfd5", 0.38, null, null, 6.0, "crisp dew-rose petal lift"],
+  ["Dupical (PA)", "Floral", "#d9e7dc", 0.54, null, null, 1.5, "sharp green muguet-leaf"],
+  ["Magnolan (PA)", "Floral", "#e2ded8", 0.52, null, null, 3.0, "powdery magnolia-rose"],
+  ["Cinnamyl Alcohol (PA)", "Floral", "#e2c8ad", 0.26, 0.40, null, 1.2, "sweet cinnamon-hyacinth"],
+  ["Phenylacetaldehyde (PA)", "Floral", "#e8d9a8", 0.24, 0.05, null, 0.3, "green honey-hyacinth bite"],
+  ["Heliotropin (PA)", "Floral", "#e4d8cf", 0.22, null, null, 5.0, "cherry-almond powder"],
+  ["Anisic Aldehyde (PA)", "Floral", "#e5d5bc", 0.20, null, null, 5.0, "sweet hawthorn-fluff"],
+  ["Dihydromyrcenol", "Fresh", "#dce8ee", 0.14, null, null, 22.0, "loud fresh-shower lime"],
+  ["Tetrahydromyrcenol", "Fresh", "#dfeaec", 0.16, null, null, 20.0, "milder clean citrus-fresh"],
+  ["Dimetol", "Fresh", "#dfe9ed", 0.26, null, null, 12.0, "bright citrus-floral snap"],
+  ["Floralozone", "Fresh", "#d9e7ec", 0.44, null, null, 1.5, "ozone-bleach sparkle"],
+  ["Z-11 (cis-Jasmone / Leaf)", "Fresh", "#c8d9b8", 0.38, null, null, 3.0, "crushed wet stem"],
+  ["Melonal", "Fresh", "#dcf0e2", 0.45, null, null, 0.5, "sharp green watermelon rind"],
+  ["Calone 10%", "Fresh", "#cce0eb", 0.48, null, null, 3.0, "marine oyster-shell brine"],
+  ["Ultrazur", "Fresh", "#b5d8ec", 1.95, null, null, 1.0, "airy sea-breeze metallic"],
+  ["Triplal / Cyclal C", "Fresh", "#b9d4b0", 0.44, null, null, 1.5, "sharp green cut grass"],
+  ["Ligustral / Vertocitral", "Fresh", "#b5d1ad", 0.38, null, null, 1.5, "sharp green leaf"],
+  ["Stemone (PA)", "Fresh", "#9ec47a", 0.62, null, null, 1.0, "crushed fig-leaf green"],
+  ["Cis-3-Hexenol (PA)", "Fresh", "#a6cf7c", 0.24, null, null, 1.5, "fresh-mown grass snap"],
+  ["Adoxal (PA)", "Fresh", "#cce3e6", 0.44, null, null, 1.0, "ozone-aldehydic sea spray"],
+  ["Floralocean (PA)", "Fresh", "#bfe0eb", 0.56, null, null, 2.0, "mineral marine breeze"],
+  ["Geosmin (0.1% in EtOH)", "Earth", "#59634d", 0.90, null, null, 0.35, "straight wet-basement / beet-dirt overload"],
+  ["Geosmin (Pure Trace)", "Earth", "#4c5442", 14.00, null, null, 0.04, "intense rain-mud overdose"],
+  ["1-Octen-3-ol", "Earth", "#849e7b", 1.10, null, null, 0.5, "mushroom cave floor"],
+  ["Patchouli Dark", "Earth", "#52321b", 0.34, null, null, 16.0, "heavy cellar patchouli"],
+  ["Patchouli Heart", "Earth", "#6b4322", 0.58, null, null, null, null],
+  ["Vetiver Haiti", "Earth", "#5e4b2b", 0.68, null, null, 14.0, "smoky roots"],
+  ["Vetiver Java", "Earth", "#4a3c22", 0.62, null, null, 12.0, "dark tarry damp roots"],
+  ["Oakmoss Abs (IFRA)", "Earth", "#2e3d21", 1.80, 0.10, null, null, null],
+  ["Evernyl", "Earth", "#d6d9cf", 0.42, 0.10, null, null, null],
+  ["Veramoss", "Earth", "#cfd5c8", 0.54, 0.10, null, null, null],
+  ["Treemoss Abs", "Earth", "#384729", 1.45, 0.10, null, null, null],
+  ["Galbanolene 10 TEC", "Earth", "#5c7a38", 0.62, null, null, 2.0, "raw sappy galbanum snap"],
+  ["Patchoulol (PA)", "Earth", "#5c3d26", 0.88, null, null, 12.0, "clean woody-earth patchouli"],
+  ["Mousse de Chene Synth (PA)", "Earth", "#4c5e3a", 0.64, 0.10, null, null, null],
+  ["Virginia Cedarwood", "Wood", "#8a5a32", 0.16, null, null, 28.0, "pencil-shavings dry-out"],
+  ["Atlas Cedarwood", "Wood", "#966435", 0.20, null, null, null, null],
+  ["Texas Cedarwood", "Wood", "#83542d", 0.15, null, null, null, null],
+  ["Sandalwood Australian", "Wood", "#c49f68", 2.60, null, null, null, null],
+  ["Sandalwood Mysore", "Wood", "#c79e5e", 7.20, null, null, null, null],
+  ["Hindinol", "Wood", "#d2c0a1", 0.85, null, null, null, null],
+  ["Javanol", "Wood", "#cfc0a4", 4.50, null, null, 2.5, "super creamy sandalwood"],
+  ["Ebanol", "Wood", "#d3c4a9", 0.72, null, null, null, null],
+  ["Bacdanol", "Wood", "#cec0a6", 0.42, null, null, null, null],
+  ["Polysantol", "Wood", "#d6c8ad", 0.65, null, null, null, null],
+  ["Brahmanol", "Wood", "#cdc0a8", 0.88, null, null, null, null],
+  ["Fandanol", "Wood", "#d4c7b0", 0.75, null, null, null, null],
+  ["Iso E Super", "Wood", "#d9e0e3", 0.18, 21.4, null, null, null],
+  ["Orbitone T", "Wood", "#d4dcdf", 0.22, 21.4, null, null, null],
+  ["Timbersilk", "Wood", "#d7dee0", 0.24, 21.4, null, null, null],
+  ["Sylvamber", "Wood", "#d2d9dc", 0.34, null, null, null, null],
+  ["Koavone", "Wood", "#dadfe2", 0.28, null, null, null, null],
+  ["Isolongifolanone", "Wood", "#d6dadc", 0.45, null, null, 5.0, "dry cedar-amber blast"],
+  ["Cedramber", "Wood", "#c9d8df", 0.85, null, null, 10.0, "cedar-ambergris dry dust"],
+  ["Vertofix Coeur", "Wood", "#b8a68e", 0.22, null, null, null, null],
+  ["Methyl Cedryl Ketone", "Wood", "#bfae96", 0.20, null, null, null, null],
+  ["Cashmeran", "Wood", "#cfc8be", 0.46, null, null, 5.0, "musky-pine sweater"],
+  ["Trimofix", "Wood", "#cbc2b5", 0.36, null, null, null, null],
+  ["Akigalawood", "Wood", "#8b6d54", 0.88, null, null, 6.0, "peppery patchouli-wood punch"],
+  ["Karmaflor", "Wood", "#9ca8a1", 1.65, null, null, 3.0, "metallic woody floral amber"],
+  ["Oud Accord", "Wood", "#382112", 4.20, null, null, 12.0, "barnyard-heavy oud"],
+  ["Guaiacwood", "Wood", "#8d6d48", 0.28, null, null, 10.0, "smoky tar campfire"],
+  ["Birch Tar Signature Clear", "Wood", "#3b2c25", 0.72, 0.05, null, 0.25, "heavy campfire/pipe-ash smoke"],
+  ["Oakwood CO2 Extra", "Wood", "#5e3e27", 0.85, null, null, 8.0, "smoldering cask wood"],
+  ["Norlimbanol", "Wood", "#d8d1c5", 0.95, null, null, 1.5, "aggressive dry amber-bones"],
+  ["Karanal", "Wood", "#cbd1d4", 1.45, null, null, 1.0, "piercing woody amber glare"],
+  ["Ambermax", "Wood", "#d1dadf", 1.80, null, null, 0.8, "intense amber-wood punch"],
+  ["Z11 / Clearwood", "Wood", "#c9bfa8", 0.32, null, null, null, null],
+  ["Frankincense Serrata", "Wood", "#c9b47f", 0.52, null, null, null, null],
+  ["Frankincense Resinoid", "Wood", "#8e5d2c", 1.10, null, null, null, null],
+  ["Myrrh EO", "Wood", "#7d4a26", 0.95, null, null, null, null],
+  ["Labdanum Abs", "Wood", "#472213", 1.25, null, null, null, null],
+  ["Cistus Oil", "Wood", "#6e4420", 0.65, null, null, null, null],
+  ["Benzoin Siam Resinoid", "Wood", "#7a3e1d", 0.48, null, null, null, null],
+  ["Styrax Absolute", "Wood", "#3d2619", 0.90, 0.55, null, null, null],
+  ["Peru Balsam", "Wood", "#4a2514", 0.66, 0.40, null, null, null],
+  ["Sandalore (PA)", "Wood", "#cbb58c", 0.94, null, null, 6.0, "creamy sandalwood-milk"],
+  ["Darutoside / Gurjun Balsam (PA)", "Wood", "#8c694a", 0.32, null, null, null, null],
+  ["Cedarwood Himalayan (PA)", "Wood", "#7d5738", 0.24, null, null, null, null],
+  ["Siam Wood Oil (PA)", "Wood", "#9e7c5a", 0.46, null, null, null, null],
+  ["Ambroxan", "Musk/Amber", "#e2e6e8", 0.75, null, null, null, null],
+  ["Ambrofix", "Musk/Amber", "#dfe5e8", 0.86, null, null, null, null],
+  ["Ambrox Super", "Musk/Amber", "#dfe4e7", 0.92, null, null, null, null],
+  ["Cetalox", "Musk/Amber", "#e3e7e9", 0.88, null, null, null, null],
+  ["Ambrocenide", "Musk/Amber", "#dce2e6", 1.35, null, null, 2.0, "piercing amber-wood glare"],
+  ["Cetalox Levo", "Musk/Amber", "#e5e9ea", 1.45, null, null, null, null],
+  ["Ambrettolide", "Musk/Amber", "#e6e8ea", 0.68, null, null, null, null],
+  ["Habanolide", "Musk/Amber", "#e4e8eb", 0.34, null, null, null, null],
+  ["Ethylene Brassylate", "Musk/Amber", "#e8eaec", 0.16, null, null, null, null],
+  ["Velvione", "Musk/Amber", "#e2e7ea", 0.78, null, null, null, null],
+  ["Ambretone", "Musk/Amber", "#e3e7e8", 0.58, null, null, null, null],
+  ["Galaxolide 50%", "Musk/Amber", "#e8ebed", 0.18, null, null, null, null],
+  ["Exaltolide", "Musk/Amber", "#e7e9eb", 0.95, null, null, null, null],
+  ["Helvetolide", "Musk/Amber", "#e6e8e9", 0.62, null, null, null, null],
+  ["Romandolide", "Musk/Amber", "#e5e7e9", 0.42, null, null, null, null],
+  ["Muscenone", "Musk/Amber", "#e8eaed", 1.15, null, null, null, null],
+  ["Tonalid", "Musk/Amber", "#eaecee", 0.28, null, null, null, null],
+  ["Celestolide", "Musk/Amber", "#e9eded", 0.36, null, null, null, null],
+  ["Operanide", "Musk/Amber", "#d8b467", 1.10, null, null, 4.0, "dense gourmand amber glaze"],
+  ["Muscone (PA)", "Musk/Amber", "#e6e2dc", 2.40, null, null, null, null],
+  ["Aurelione (PA)", "Musk/Amber", "#e3e6e8", 0.78, null, null, null, null],
+  ["Sylkolide (PA)", "Musk/Amber", "#e5e7e9", 0.44, null, null, null, null],
+  ["Labdanum Clear (PA)", "Musk/Amber", "#8c6137", 0.74, null, null, null, null],
+  ["Bergamot (Bergapten-Free)", "Citrus", "#e7d97a", 0.42, 17.0, null, null, null],
+  ["Bergamot Calabrian", "Citrus", "#e9dc7e", 0.48, 0.40, null, null, null],
+  ["Lemon Cold-Pressed", "Citrus", "#f0e36d", 0.22, 2.0, null, 6.0, "sharp lemon rind"],
+  ["Sweet Orange", "Citrus", "#e99a3c", 0.12, null, null, null, null],
+  ["Blood Orange", "Citrus", "#d65c2f", 0.24, null, null, null, null],
+  ["Bitter Orange", "Citrus", "#df7d2e", 0.26, null, null, null, null],
+  ["Mandarin Red", "Citrus", "#dc6d2c", 0.34, null, null, null, null],
+  ["Mandarin Green", "Citrus", "#88a846", 0.36, null, null, null, null],
+  ["Tangerine", "Citrus", "#e5842c", 0.20, null, null, null, null],
+  ["Pink Grapefruit", "Citrus", "#ea927f", 0.26, 4.0, null, null, null],
+  ["White Grapefruit", "Citrus", "#ebe0a8", 0.28, null, null, null, null],
+  ["Yuzu", "Citrus", "#e5d76b", 1.45, null, null, null, null],
+  ["Lime Distilled", "Citrus", "#b6d16a", 0.22, null, null, null, null],
+  ["Lime Cold-Pressed", "Citrus", "#9bbf4f", 0.28, 0.70, null, null, null],
+  ["Petitgrain Bigarade", "Citrus", "#92ab52", 0.30, null, null, null, null],
+  ["Neroli Tunisian", "Citrus", "#e3d49d", 3.90, null, null, null, null],
+  ["Litsea Cubeba", "Citrus", "#ece08f", 0.18, null, null, null, null],
+  ["Aldehyde C-8 Octanal", "Citrus", "#dce6ec", 0.22, null, null, 1.5, "waxy orange-peel glare"],
+  ["Aldehyde C-9 Nonanal", "Citrus", "#dfe7eb", 0.20, null, null, 1.5, "waxy fatty peel"],
+  ["Aldehyde C-10 Decanal", "Citrus", "#d9e3e8", 0.20, null, null, 1.5, "soapy peel-aldehyde"],
+  ["Aldehyde C-11 Undecylenic", "Citrus", "#d8e4ea", 0.22, 0.50, null, 1.0, "waxy laundry-sheet snap"],
+  ["Aldehyde C-11 MNA", "Citrus", "#d7e3ea", 0.65, null, null, 0.5, "metallic waxy orange"],
+  ["Aldehyde C-11 MOA", "Citrus", "#d9e4eb", 0.42, null, null, 0.8, "fatty citrus-melon"],
+  ["Aldehyde C-12 Lauric", "Citrus", "#d9e2e8", 0.22, null, null, 1.0, "waxy soapy candle"],
+  ["Aldehyde C-12 MNA", "Citrus", "#d6dfe6", 0.25, null, null, 1.2, "metallic ambergris-soap"],
+  ["Nootkatone (PA)", "Citrus", "#e8c56b", 1.85, null, null, 1.5, "bitter grapefruit-rind punch"],
+  ["Citral (PA)", "Citrus", "#e8e389", 0.16, 0.60, null, 2.0, "sharp lemon-verbena bite"],
+  ["Aldehyde C-14 (Peach)", "Fruity", "#e6b073", 0.26, null, null, 2.0, "overripe oily peach skin"],
+  ["Aldehyde C-16 (Strawberry)", "Fruity", "#eab29a", 0.28, null, null, 3.0, "artificial strawberry candy"],
+  ["Aldehyde C-18 (Coconut)", "Fruity", "#ebe3d5", 0.24, null, null, 4.0, "heavy creamy coconut"],
+  ["Raspberry Ripple", "Fruity", "#d4537c", 0.55, null, null, 5.0, "candy-shop berry glaze"],
+  ["Apple Supreme", "Fruity", "#99c45a", 0.62, null, null, 6.0, "crisp orchard-apple pop"],
+  ["Datilat", "Fruity", "#7c422c", 0.78, null, null, 5.0, "syrupy raisin-brandy compote"],
+  ["Allyl Amyl Glycolate (PA)", "Fruity", "#e6c767", 0.30, null, null, 3.0, "loud pineapple-galbanum"],
+  ["Cis-3-Hexenyl Acetate (PA)", "Fruity", "#b5cf74", 0.22, null, null, 3.5, "green pear-banana ester"],
+  ["Ethyl Maltol / Berry Lactone (PA)", "Fruity", "#d98ca3", 0.38, null, null, 3.0, "jammy berry-sugar glaze"],
+  ["Vanillin Signature", "Gourmand", "#e3c48d", 0.45, null, null, 8.0, "bakery-frosting vanillin"],
+  ["Ethyl Vanillin", "Gourmand", "#ecd3a0", 0.28, null, null, 5.0, "intense cotton-candy vanilla"],
+  ["Pralinol FW", "Gourmand", "#9e6336", 0.68, null, null, 2.5, "heavy roasted praline sugar"],
+  ["Sulfurol (Milky)", "Gourmand", "#e8dfc9", 0.52, null, null, 1.2, "toasted cream-lactone punch"],
+  ["Maltol", "Gourmand", "#d8a86a", 0.30, null, null, 3.0, "caramelized sugar crust"],
+  ["Ethyl Maltol", "Gourmand", "#dfb378", 0.34, null, null, 2.5, "loud spun-sugar sweetness"],
+  ["Acetoin", "Gourmand", "#ebd79b", 0.28, null, null, 1.5, "popcorn-butter overload"],
+  ["Veratraldehyde", "Gourmand", "#d8be98", 0.42, null, null, 4.0, "powdery heliotrope-vanilla"],
+  ["Isobutavan", "Gourmand", "#d4b58b", 0.65, null, null, 3.0, "warm creamy vanilla-wood"],
+  ["Frambinone (Raspberry Ketone)", "Gourmand", "#c96e7f", 0.48, null, null, 2.0, "jammy berry-sugar lift"],
+  ["Coumarin", "Gourmand", "#c49a5a", 0.26, 2.5, null, 6.0, "heavy hay-tonka powder"],
+  ["Tonka Bean Resinoid", "Gourmand", "#6e4628", 1.15, 2.5, null, null, null],
+  ["Coffee Pyrazine / 2-Methylpyrazine (PA)", "Gourmand", "#5e3b24", 0.58, null, null, 0.8, "roasted espresso-bean bite"],
+  ["Maple Lactone / Cyclotene (PA)", "Gourmand", "#b87a3d", 0.62, null, null, 1.5, "pancake-syrup fenugreek"],
+  ["Epice FW", "Spice", "#a85a2b", 0.72, 7.0, null, 5.0, "dense French nutmeg-pepper heart"],
+  ["Spicyrup FW", "Spice", "#7d3d20", 0.66, null, null, 4.0, "syrupy spiced-earth load"],
+  ["Cardamom Absolute", "Spice", "#8fa15c", 1.45, null, null, 3.0, "camphor-spice lift"],
+  ["Cinnamon Bark EO", "Spice", "#964622", 0.58, 0.05, null, 0.2, "hot cinnamon-bark bite"],
+  ["Clove Bud EO", "Spice", "#6e381d", 0.32, 0.50, null, 1.5, "clove-oil numbing punch"],
+  ["Nutmeg EO", "Spice", "#9e6b3f", 0.28, null, null, 4.0, "warm nutmeg bakery spice"],
+  ["Black Pepper EO", "Spice", "#5c5249", 0.44, null, null, 4.0, "cracked-pepper buzz"],
+  ["Pink Peppercorn CO2", "Spice", "#c96b6b", 0.92, null, null, 3.5, "rosy pepper sparkle"],
+  ["Ginger Fresh CO2", "Spice", "#b58d3d", 0.88, null, null, 3.5, "zesty ginger-root snap"],
+  ["Cinnamyl Propionate", "Spice", "#b87a46", 0.48, null, null, 3.0, "fruity-cinnamon warmth"],
+  ["Eugenol", "Spice", "#7c4729", 0.22, 0.50, null, 1.2, "sharp clove-carnation"],
+  ["Coriander Seed EO (PA)", "Spice", "#a89854", 0.34, null, null, 4.0, "spicy-linalool seed lift"],
+  ["Safranal (PA)", "Spice", "#b55d2b", 1.40, null, null, 0.6, "leathery saffron-hay punch"],
+  ["Mysoralex FW", "Base", "#c4a36e", 1.15, null, null, null, null],
+  ["Nebulux FW", "Base", "#c9b28a", 0.98, null, null, null, null],
+  ["Driftwood FW", "Base", "#9c7c56", 0.88, null, null, null, null],
+  ["Florapeel FW", "Base", "#d8be66", 0.88, null, null, null, null],
+  ["Cosmonex 1485B FW", "Base", "#cfd8dc", 1.05, null, null, null, null],
+  ["Symroxane", "Base", "#7d5c43", 0.92, null, null, null, null],
+  ["Floropal", "Base", "#8ab37a", 0.72, null, null, null, null],
+  ["Vetikone", "Base", "#7d784f", 0.74, null, null, null, null],
+  ["Bornafix", "Base", "#8f6f49", 0.82, null, null, null, null],
+  ["Herbavert", "Base", "#7b9e56", 0.85, null, null, null, null],
+  ["Pamplefleur", "Base", "#c98b6b", 0.95, null, null, null, null],
+  ["Teak Base", "Base", "#7a5335", 0.90, null, null, null, null],
+  ["Fixobois 066606", "Base", "#8a6747", 0.96, null, null, null, null],
+  ["Limbwood Base", "Base", "#634934", 0.92, null, null, null, null],
+  ["Fougère Accord Base (PA)", "Base", "#7b8c52", 0.78, null, null, null, null],
+  ["Chypre Accord Base (PA)", "Base", "#6e613d", 0.84, null, null, null, null],
+  ["Leather Accord Base (PA)", "Base", "#4f3322", 0.88, null, null, null, null],
+  ["Perfumer's Alcohol (190°)", "Solvent", "#e8f1f5", 0.04, null, null, null, null],
+  ["Dipropylene Glycol (DPG)", "Solvent", "#dfe6ea", 0.07, null, null, null, null],
+  ["Triethyl Citrate (TEC)", "Solvent", "#e4ece8", 0.08, null, null, null, null],
+  ["Isopropyl Myristate (IPM)", "Solvent", "#e6e3d8", 0.07, null, null, null, null],
+  ["Diethyl Phthalate (DEP)", "Solvent", "#dce2e6", 0.08, null, null, null, null],
+  ["Diethyl Tartrate (DET)", "Solvent", "#e8dfd2", 0.09, null, null, null, null],
+  ["Benzyl Benzoate (BB / PA)", "Solvent", "#e2e0d8", 0.08, null, null, null, null]
+];
+
+const CATALOG = RAW_DATA.map(([name, category, tint, price, ifraMaxPct, groupKey, overdosePct, overdoseNote], id) => ({
+  id, name, category, tint, price, ifraMaxPct, groupKey, overdosePct, overdoseNote
+}));
+const CATEGORIES = ["All", "Terpenes", "Floral", "Fresh", "Earth", "Wood", "Musk/Amber", "Citrus", "Fruity", "Gourmand", "Spice", "Base", "Solvent"];
+
+let state = { category: "All", search: "", selectedId: 0, layers: [], mixed: false, busy: false, lastReport: null, soundOn: true };
+let audioCtx = null;
+
+function playDropletSound() {
+  if (!state.soundOn) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  audioCtx = audioCtx || new Ctx();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  const baseFreq = 380 + Math.random() * 140;
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(baseFreq, now);
+  osc.frequency.exponentialRampToValueAtTime(baseFreq * 2.1, now + 0.085);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(0.18, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.12);
+}
+
+const el = id => document.getElementById(id);
+const getTotalGrams = () => state.layers.reduce((s, l) => s + l.amount, 0);
+const getTotalCost = () => state.layers.reduce((s, l) => s + l.cost, 0);
+
+function setButtonsBusy(busy) { state.busy = busy; ["pourBtn", "mixBtn", "topAlcoholBtn", "exportBtn"].forEach(id => el(id).disabled = busy); }
+function showToast(msg, level = "info") { const t = el("toast"); t.textContent = msg; t.style.color = level === "alert" ? "var(--danger)" : level === "warn" ? "var(--warn)" : "var(--brass-light)"; }
+function hexToRgb(hex) { const h = hex.replace("#", ""); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+function blendHex(items) {
+  let wSum = 0, r = 0, g = 0, b = 0;
+  for (const i of items) { const [ir, ig, ib] = hexToRgb(i.tint); const w = i.amount * (i.dilution / 100); r += ir * w; g += ig * w; b += ib * w; wSum += w; }
+  return wSum <= 0 ? "rgb(220,228,232)" : `rgb(${Math.round(r/wSum)}, ${Math.round(g/wSum)}, ${Math.round(b/wSum)})`;
+}
+
+function getExtractSolventStats() {
+  const total = getTotalGrams();
+  if (total <= 0) return { total: 0, extractGrams: 0, solventGrams: 0, extractPct: 0, solventPct: 0, tier: "Empty" };
+  let extractGrams = 0, solventGrams = 0;
+  for (const l of state.layers) {
+    if (l.category === "Solvent") solventGrams += l.amount;
+    else { const active = l.amount * (l.dilution / 100); extractGrams += active; solventGrams += l.amount - active; }
+  }
+  const extractPct = (extractGrams / total) * 100, solventPct = (solventGrams / total) * 100;
+  const tier = extractPct <= 0 ? "Solvent-Only" : solventPct <= 0.001 ? "Oil-Only" : extractPct >= 20 ? "Extrait" : extractPct >= 15 ? "EdP" : extractPct >= 5 ? "EdT" : "EDC / Mist";
+  return { total, extractGrams, solventGrams, extractPct, solventPct, tier };
+}
+
+function evaluateIfra(extraLayer = null) {
+  const list = extraLayer ? [...state.layers, extraLayer] : state.layers;
+  const total = list.reduce((s, l) => s + l.amount, 0);
+  if (total <= 0) return { violations: [], flaggedNames: new Set(), flaggedGroups: new Set() };
+  const byMat = new Map(), byGrp = new Map();
+  for (const l of list) {
+    const active = l.amount * (l.dilution / 100);
+    byMat.set(l.name, (byMat.get(l.name) || 0) + active);
+    if (l.groupKey) byGrp.set(l.groupKey, (byGrp.get(l.groupKey) || 0) + active);
+  }
+  const violations = [], flaggedNames = new Set(), flaggedGroups = new Set();
+  for (const [name, g] of byMat.entries()) {
+    const m = CATALOG.find(c => c.name === name);
+    if (m && m.ifraMaxPct != null && (g / total) * 100 > m.ifraMaxPct + 0.0001) {
+      violations.push({ key: name, name, pct: (g / total) * 100, max: m.ifraMaxPct, isGroup: false });
+      flaggedNames.add(name);
     }
-
-    // 2. Normalized Material Library
-    const MATERIALS = [
-      { id: "iso_e_super", name: "Iso E Super", category: "base", isSolvent: false },
-      { id: "bergamot", name: "Bergamot", category: "top", isSolvent: false },
-      { id: "grapefruit", name: "Grapefruit", category: "top", isSolvent: false },
-      { id: "hedione", name: "Hedione", category: "heart", isSolvent: false },
-      { id: "irsaldeine_95", name: "Isoraldeine 95", category: "heart", isSolvent: false },
-      { id: "ambroxan", name: "Ambroxan", category: "base", isSolvent: false },
-      { id: "galaxolide", name: "Galaxolide", category: "base", isSolvent: false },
-      { id: "dpg", name: "DPG (Carrier)", category: "solvent", isSolvent: true },
-      { id: "ethanol_190", name: "Perfumer's Alcohol", category: "solvent", isSolvent: true }
-    ];
-
-    const beaker = {};
-    let selectedId = MATERIALS[0].id;
-    let currentDose = 0.5;
-
-    function updatePourButton() {
-      const mat = MATERIALS.find((m) => m.id === selectedId) || MATERIALS[0];
-      document.getElementById("pourBtn").textContent = `Pour ${mat.name} (+${currentDose.toFixed(1)}g)`;
+  }
+  for (const [gk, g] of byGrp.entries()) {
+    const cap = GROUP_CAPS[gk];
+    if (cap && (g / total) * 100 > cap.maxPct + 0.0001) {
+      violations.push({ key: gk, name: cap.label, pct: (g / total) * 100, max: cap.maxPct, isGroup: true });
+      flaggedGroups.add(gk);
     }
+  }
+  return { violations, flaggedNames, flaggedGroups };
+}
 
-    function setDose(dose) {
-      currentDose = dose;
-      document.querySelectorAll(".dose-btn").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.dose) === dose);
-      });
-      updatePourButton();
+function buildHonestScentReport() {
+  const total = getTotalGrams();
+  if (!total) return { verdict: "Empty", level: "", summary: "Beaker is empty.", flags: [] };
+
+  const catWeight = new Map();
+  const matActive = new Map();
+  let hasAlcohol = false;
+  let hasDpg = false;
+
+  for (const l of state.layers) {
+    const active = l.amount * (l.dilution / 100);
+    if (l.name.includes("Perfumer's Alcohol")) hasAlcohol = true;
+    if (l.name.includes("DPG")) hasDpg = true;
+    if (l.category !== "Solvent") catWeight.set(l.category, (catWeight.get(l.category) || 0) + active);
+    matActive.set(l.name, (matActive.get(l.name) || 0) + active);
+  }
+
+  const ratio = getExtractSolventStats();
+  const sortedCats = [...catWeight.entries()].sort((a, b) => b[1] - a[1]);
+  const topFacets = sortedCats.slice(0, 2).map(([c]) => c.toLowerCase());
+  const facetText = topFacets.length ? topFacets.join(" + ") : "straight solvent";
+
+  const flags = [];
+  let needsAdjustment = false;
+
+  for (const [name, active] of matActive.entries()) {
+    const meta = CATALOG.find(c => c.name === name);
+    const pct = (active / total) * 100;
+    const n = name.toLowerCase();
+
+    if (n.includes("pinene") && (active >= 15 || (meta && meta.overdosePct != null && pct > meta.overdosePct))) {
+      needsAdjustment = true;
+      flags.push(`Heads up on ${name} (${active.toFixed(1)}g): right now it's coming in like a fresh-cut Christmas tree hogging the living room. Try dialing it back under ${meta && meta.overdosePct ? meta.overdosePct : 6}% or cushioning it with Hedione.`);
+    } else if (n.includes("geosmin") && (meta && meta.overdosePct != null && pct > meta.overdosePct)) {
+      needsAdjustment = true;
+      flags.push(`Fun experiment with ${name}, though at ${pct.toFixed(2)}% it's leaning heavily into "freshly dug garden after a storm." A trace goes a long way here.`);
+    } else if ((n.includes("damascenone") || n.includes("damascone") || n.includes("rose oxide")) && (meta && meta.overdosePct != null && pct > meta.overdosePct)) {
+      needsAdjustment = true;
+      flags.push(`Bold move with ${name} (${pct.toFixed(2)}%)! Dropping it back a notch will let the floral heart breathe.`);
+    } else if (n.includes("indole") && (meta && meta.overdosePct != null && pct > meta.overdosePct)) {
+      needsAdjustment = true;
+      flags.push(`Serious presence from ${name} (${pct.toFixed(2)}%)—pulling it back slightly usually keeps the richness while making it easier to wear.`);
+    } else if (active >= 25 && (!meta || meta.category !== "Solvent")) {
+      needsAdjustment = true;
+      flags.push(`Hefty pour of ${name} (${active.toFixed(1)}g)—it's acting as the main star and pushing accents backstage.`);
+    } else if (meta && meta.overdosePct != null && pct > meta.overdosePct) {
+      needsAdjustment = true;
+      flags.push(`Quick note: ${name} is at ${pct.toFixed(2)}%, which can tip toward ${meta.overdoseNote}.`);
     }
+  }
 
-    function selectMaterial(id) {
-      selectedId = id;
-      document.querySelectorAll(".ing-btn").forEach((btn) => {
-        btn.classList.toggle("selected", btn.dataset.id === id);
-      });
-      updatePourButton();
-    }
+  const ifra = evaluateIfra();
+  for (const v of ifra.violations) {
+    flags.push(`IFRA Cat. 4 check: ${v.name} is at ${v.pct.toFixed(3)}% (cap ${v.max}%).`);
+  }
 
-    function renderOrgan() {
-      const grid = document.getElementById("organGrid");
-      grid.innerHTML = "";
-      MATERIALS.forEach((mat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ing-btn" + (mat.id === selectedId ? " selected" : "");
-        btn.dataset.id = mat.id;
-        btn.innerHTML = `
-          <span class="ing-name">${mat.name}</span>
-          <span class="ing-meta">${mat.isSolvent ? "Solvent (odorless)" : mat.category.toUpperCase()}</span>
-        `;
-        btn.addEventListener("click", () => {
-          selectMaterial(mat.id);
-          pourIngredient(mat.id, currentDose);
-        });
-        grid.appendChild(btn);
-      });
-      updatePourButton();
-    }
+  const hasGeosmin = [...matActive.keys()].some(n => n.toLowerCase().includes("geosmin"));
+  let summary = `Nice start—this reads like a ${ratio.tier} leaning ${facetText} (${ratio.extractPct.toFixed(1)}% active extract).`;
+  if (hasGeosmin && !flags.some(f => f.toLowerCase().includes("geosmin"))) {
+    summary += " Subtle cool damp-earth nuance underneath.";
+  }
+  if (hasDpg && !hasAlcohol) {
+    summary += " Built on DPG—great for oil/base work, though you'll want ethanol if you're aiming for a light spray.";
+  } else if (!hasAlcohol && total >= 10) {
+    summary += " Undiluted right now—top up with Perfumer's Alcohol to test as a spray.";
+  }
 
-    function pourSelected() {
-      pourIngredient(selectedId, currentDose);
-    }
+  const verdict = ifra.violations.length ? "Adjust for IFRA" : needsAdjustment ? "Needs Tweaking" : "Well Balanced";
+  const level = ifra.violations.length ? "alert" : needsAdjustment ? "warn" : "";
+  return { verdict, level, summary, flags };
+}
 
-    function pourIngredient(id, amount) {
-      const mat = MATERIALS.find((m) => m.id === id);
-      const status = document.getElementById("statusLine");
+function renderScentCard(force = false) {
+  const cardVerdict = el("scentVerdict"), cardBody = el("scentBody"), cardFlags = el("scentFlags");
+  if (!state.layers.length) {
+    cardVerdict.textContent = "Unmixed";
+    cardVerdict.className = "scent-verdict";
+    cardBody.textContent = "Add materials, top up alcohol if you want a spray, and hit Mix for an honest coach-style read on your blend.";
+    cardFlags.textContent = "";
+    state.lastReport = null;
+    return;
+  }
+  if (!state.mixed && !force) return;
+  const rep = buildHonestScentReport();
+  state.lastReport = rep;
+  cardVerdict.textContent = rep.verdict;
+  cardVerdict.className = "scent-verdict " + rep.level;
+  cardBody.textContent = rep.summary;
+  cardFlags.textContent = rep.flags.join(" ");
+}
 
-      if (!mat) {
-        status.textContent = "Unknown material ID.";
-        return;
-      }
+function renderIfra() {
+  const { violations } = evaluateIfra();
+  const banner = el("ifraBanner"), stat = el("statIfra");
+  banner.className = "ifra-banner" + (violations.length ? " alert" : "");
+  stat.className = "stat-value " + (violations.length ? "alert" : "ok");
+  stat.textContent = violations.length ? "FAIL" : "PASS";
+  el("ifraText").textContent = violations.length
+    ? "NOT IFRA SAFE: " + violations.map(v => `${v.name} ${v.pct.toFixed(3)}% (max ${v.max}%)`).join("; ")
+    : "IFRA Cat. 4 (Bench): PASS — within reference limits.";
+}
 
-      beaker[mat.id] = (beaker[mat.id] || 0) + amount;
-      playDropletSound();
-      status.textContent = `Added +${amount.toFixed(1)}g ${mat.name}`;
-      evaluateFormula();
-    }
+function renderRatio() {
+  const s = getExtractSolventStats();
+  el("ratioTier").textContent = s.tier;
+  el("statExtract").textContent = `${s.extractPct.toFixed(1)}%`;
+  el("ratioExtractBar").style.width = s.total ? `${s.extractPct}%` : "0%";
+  el("ratioSolventBar").style.width = s.total ? `${s.solventPct}%` : "0%";
+  el("ratioExtractText").textContent = `Extract: ${s.extractPct.toFixed(1)}% (${s.extractGrams.toFixed(2)}g)`;
+  el("ratioSolventText").textContent = `Solvent: ${s.solventPct.toFixed(1)}% (${s.solventGrams.toFixed(2)}g)`;
+}
 
-    function clearBeaker() {
-      Object.keys(beaker).forEach((k) => delete beaker[k]);
-      document.getElementById("statusLine").textContent = "Beaker cleared.";
-      evaluateFormula();
-    }
+function renderStackMeter(total) {
+  const track = el("stackTrack");
+  const pctLabel = el("stackPct");
+  pctLabel.textContent = `${Math.min(100, Math.round(total))}%`;
+  if (!total || !state.layers.length) {
+    track.innerHTML = "";
+    return;
+  }
+  track.innerHTML = state.layers.map((l, idx) => {
+    const heightPct = (l.amount / 100) * 100;
+    const color = PALETTE_OVERRIDE[idx % PALETTE_OVERRIDE.length];
+    return `<div class="stack-segment" style="height:${heightPct.toFixed(2)}%;background:${color};" title="${l.name}: ${l.amount.toFixed(2)}g (${((l.amount / total) * 100).toFixed(1)}%)"></div>`;
+  }).join("");
+}
 
-    function evaluateFormula() {
-      let total = 0;
-      let solventTotal = 0;
-      let top = 0, heart = 0, base = 0;
+function renderChips() {
+  el("chipBar").innerHTML = CATEGORIES.map(c => `<button class="chip ${state.category === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+  el("chipBar").querySelectorAll(".chip").forEach(b => b.onclick = () => { state.category = b.dataset.cat; renderChips(); renderCatalog(); });
+}
 
-      MATERIALS.forEach((mat) => {
-        const g = beaker[mat.id] || 0;
-        if (!g) return;
-        total += g;
-        if (mat.isSolvent) {
-          solventTotal += g;
-        } else if (mat.category === "top") {
-          top += g;
-        } else if (mat.category === "heart") {
-          heart += g;
-        } else if (mat.category === "base") {
-          base += g;
-        }
-      });
+function renderCatalog() {
+  const q = state.search.trim().toLowerCase();
+  const list = CATALOG.filter(i => (state.category === "All" || i.category === state.category) && (!q || i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q)));
+  el("countLabel").textContent = list.length;
+  el("catalogList").innerHTML = list.map(i => {
+    const tag = i.groupKey ? `grp ≤${GROUP_CAPS[i.groupKey].maxPct}%` : (i.ifraMaxPct != null ? `≤${i.ifraMaxPct}%` : "");
+    return `<div class="catalog-item ${i.id === state.selectedId ? "selected" : ""}" data-id="${i.id}"><div class="item-left"><span class="swatch" style="background:${i.tint}"></span><span class="item-name">${i.name}${tag ? `<span class="ifra-tag">${tag}</span>` : ""}</span></div><span>$${i.price.toFixed(2)}/g</span></div>`;
+  }).join("") || `<div class="ledger-empty">No matches.</div>`;
+  el("catalogList").querySelectorAll(".catalog-item").forEach(r => r.onclick = () => { state.selectedId = Number(r.dataset.id); renderSelected(); renderCatalog(); });
+}
 
-      const activeTotal = top + heart + base;
-      const topPct = activeTotal ? Math.round((top / activeTotal) * 100) : 0;
-      const heartPct = activeTotal ? Math.round((heart / activeTotal) * 100) : 0;
-      const basePct = activeTotal ? Math.round((base / activeTotal) * 100) : 0;
-      const activeConc = total ? Math.round((activeTotal / total) * 100) : 0;
-      const solventPct = total ? Math.round((solventTotal / total) * 100) : 0;
+function renderSelected() {
+  const i = CATALOG.find(x => x.id === state.selectedId);
+  if (!i) return;
+  el("selectedLabel").textContent = `Selected: ${i.name}`;
+  el("selectedMeta").textContent = i.groupKey ? `$${i.price.toFixed(2)}/g · Grp ≤${GROUP_CAPS[i.groupKey].maxPct}%` : (i.ifraMaxPct != null ? `$${i.price.toFixed(2)}/g · Max ${i.ifraMaxPct}%` : `$${i.price.toFixed(2)}/g`);
+  el("stage").style.setProperty("--drop-color", i.tint);
+}
 
-      document.getElementById("totalGrams").textContent = total.toFixed(1);
-      document.getElementById("activeConc").textContent = `${activeConc}%`;
-      document.getElementById("solventPct").textContent = `${solventPct}%`;
+function updateBeaker() {
+  const total = getTotalGrams(), liq = el("liquid"), layered = el("liquidLayered"), blended = el("liquidBlended");
+  el("statVol").textContent = `${total.toFixed(2)}g`;
+  el("statCost").textContent = `$${getTotalCost().toFixed(2)}`;
+  liq.style.height = `${Math.min(100, total)}%`;
+  renderStackMeter(total);
+  if (!total) { layered.style.background = "transparent"; blended.style.background = "transparent"; liq.classList.remove("is-mixed"); renderRatio(); renderIfra(); renderScentCard(); return; }
+  let cursor = 0;
+  const stops = state.layers.map((l, idx) => {
+    const share = (l.amount / total) * 100, mid = cursor + share * 0.5;
+    const [r, g, b] = hexToRgb(l.tint), alpha = l.dilution < 100 ? Math.max(0.35, l.dilution / 100) : 0.92;
+    cursor += share;
+    const col = `rgba(${r},${g},${b},${alpha.toFixed(2)})`;
+    return `${idx === 0 ? col + " 0%, " : ""}${col} ${mid.toFixed(2)}%${idx === state.layers.length - 1 ? ", " + col + " 100%" : ""}`;
+  });
+  layered.style.background = `linear-gradient(to top, ${stops.join(", ")})`;
+  const avg = blendHex(state.layers);
+  blended.style.background = `linear-gradient(180deg, ${avg}, ${avg})`;
+  liq.classList.toggle("is-mixed", state.mixed);
+  renderRatio(); renderIfra();
+}
 
-      document.getElementById("topPct").textContent = `${topPct}%`;
-      document.getElementById("heartPct").textContent = `${heartPct}%`;
-      document.getElementById("basePct").textContent = `${basePct}%`;
+function renderLedger() {
+  const body = el("ledgerBody");
+  el("ledgerCount").textContent = `${state.layers.length} material${state.layers.length === 1 ? "" : "s"}`;
+  if (!state.layers.length) { body.innerHTML = `<div class="ledger-empty">No materials in beaker yet.</div>`; return; }
+  const total = getTotalGrams(), { flaggedNames, flaggedGroups } = evaluateIfra();
+  body.innerHTML = state.layers.map((l, idx) => {
+    const bad = flaggedNames.has(l.name) || (l.groupKey && flaggedGroups.has(l.groupKey));
+    const barColor = PALETTE_OVERRIDE[idx % PALETTE_OVERRIDE.length];
+    return `<div class="ledger-row"><div><span class="swatch" style="background:${barColor}"></span> ${l.name} ${bad ? `<span class="badge-fail">[IFRA!]</span>` : ""}</div><div class="ledger-sub">${l.amount.toFixed(2)}g (${((l.amount / total) * 100).toFixed(1)}%) · ${l.dilution}% dil</div></div><div>$${l.cost.toFixed(2)}</div><button class="remove-btn" data-idx="${idx}">×</button></div>`;
+  }).join("");
+  body.querySelectorAll(".remove-btn").forEach(b => b.onclick = () => { state.layers.splice(Number(b.dataset.idx), 1); updateBeaker(); renderLedger(); });
+}
 
-      document.getElementById("topBar").style.width = `${topPct}%`;
-      document.getElementById("heartBar").style.width = `${heartPct}%`;
-      document.getElementById("baseBar").style.width = `${basePct}%`;
+function animatePour(tint, onImpact) {
+  setButtonsBusy(true);
+  el("stage").style.setProperty("--drop-color", tint);
+  const pip = el("pipette"), stream = el("stream"), drop = el("droplet"), ripple = el("ripple");
+  el("pipetteLiquid").style.height = "85%";
+  pip.classList.add("active");
+  setTimeout(() => { pip.classList.add("squeezing"); stream.classList.remove("pouring"); void stream.offsetWidth; stream.classList.add("pouring"); drop.classList.remove("fall"); void drop.offsetWidth; drop.classList.add("fall"); }, 400);
+  setTimeout(() => { onImpact(); playDropletSound(); ripple.classList.remove("pop"); void ripple.offsetWidth; ripple.classList.add("pop"); }, 760);
+  setTimeout(() => { pip.classList.remove("squeezing"); pip.classList.remove("active"); setButtonsBusy(false); }, 1200);
+}
 
-      const badge = document.getElementById("gradeBadge");
-      const box = document.getElementById("feedbackBox");
+function animateMix(onComplete) {
+  setButtonsBusy(true);
+  updateBeaker();
+  el("liquid").classList.add("is-mixed");
+  ["stirRod:stirring", "vortex:spin", "liquid:mixing"].forEach(pair => { const [id, cls] = pair.split(":"); const n = el(id); n.classList.remove(cls); void n.offsetWidth; n.classList.add(cls); });
+  setTimeout(() => {
+    state.mixed = true;
+    updateBeaker();
+    renderScentCard(true);
+    onComplete();
+    setButtonsBusy(false);
+  }, 1950);
+}
 
-      if (total === 0) {
-        badge.textContent = "Empty Beaker";
-        box.textContent = "Tap a material to select it, pick a dose, and hit Pour. Solvents (DPG, Alcohol) dilute impact without adding scent.";
-        return;
-      }
+function addMaterial(item, amount, dilution) {
+  if (state.busy) return;
+  const total = getTotalGrams();
+  if (isNaN(amount) || amount <= 0) return showToast("Enter a valid weight.", "alert");
+  if (isNaN(dilution) || dilution <= 0 || dilution > 100) return showToast("Dilution must be 0.1–100%.", "alert");
+  if (total + amount > 100.001) return showToast(`100g max. Free: ${(100 - total).toFixed(2)}g`, "alert");
+  const cand = { name: item.name, category: item.category, groupKey: item.groupKey, tint: item.tint, amount, dilution, cost: amount * (dilution / 100) * item.price };
+  const bad = evaluateIfra(cand).violations.find(v => (!v.isGroup && v.name === item.name) || (v.isGroup && v.key === item.groupKey));
+  if (bad && !confirm(`IFRA Cat. 4 Warning: ${bad.name} would hit ${bad.pct.toFixed(3)}% (max ${bad.max}%). Pour anyway?`)) return showToast("Cancelled.", "warn");
+  showToast(`Pipetting ${amount.toFixed(2)}g ${item.name}...`);
+  animatePour(item.tint, () => { state.layers.push(cand); state.mixed = false; updateBeaker(); renderLedger(); showToast(`Added ${amount.toFixed(2)}g ${item.name}.`, bad ? "alert" : "info"); });
+}
 
-      if (activeTotal === 0) {
-        badge.textContent = "Carrier Only";
-        box.textContent = "Only odorless solvent in the beaker so far—add top, heart, or base materials to build a scent.";
-        return;
-      }
+function exportFormulaTxt() {
+  if (!state.layers.length) return showToast("Nothing in beaker to save.", "warn");
+  const total = getTotalGrams(), ratio = getExtractSolventStats(), ifra = evaluateIfra(), rep = buildHonestScentReport();
+  const lines = [
+    "APOTHECARY LAB PRO — FORMULA SHEET",
+    `Date: ${new Date().toISOString()}`,
+    `Total Weight: ${total.toFixed(2)}g`,
+    `Classification: ${ratio.tier} (${ratio.extractPct.toFixed(1)}% Extract / ${ratio.solventPct.toFixed(1)}% Solvent)`,
+    `Estimated Cost: $${getTotalCost().toFixed(2)}`,
+    `IFRA Cat. 4 (Bench): ${ifra.violations.length ? "FAIL — " + ifra.violations.map(v => `${v.name} ${v.pct.toFixed(3)}%/${v.max}%`).join("; ") : "PASS"}`,
+    `Honest Scent Readout (${rep.verdict}): ${rep.summary}`,
+    rep.flags.length ? `Coaching Notes: ${rep.flags.join(" ")}` : "",
+    "",
+    "INGREDIENTS:"
+  ].filter(Boolean);
+  state.layers.forEach((l, i) => lines.push(`${i + 1}. ${l.name} — ${l.amount.toFixed(2)}g (${((l.amount / total) * 100).toFixed(2)}%) @ ${l.dilution}% dil | $${l.cost.toFixed(2)}`));
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `formula-${Date.now()}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Formula .txt downloaded.");
+}
 
-      const missing = [];
-      if (topPct === 0) missing.push("top");
-      if (heartPct === 0) missing.push("heart");
-      if (basePct === 0) missing.push("base");
+el("soundBtn").onclick = () => {
+  state.soundOn = !state.soundOn;
+  el("soundBtn").textContent = state.soundOn ? "Drop SFX: On" : "Drop SFX: Off";
+  if (state.soundOn) playDropletSound();
+};
+el("searchInput").oninput = e => { state.search = e.target.value; renderCatalog(); };
+el("pourBtn").onclick = () => addMaterial(CATALOG.find(x => x.id === state.selectedId), parseFloat(el("amountInput").value), parseFloat(el("dilutionInput").value));
+el("topAlcoholBtn").onclick = () => { const rem = +(100 - getTotalGrams()).toFixed(2); if (rem <= 0) return showToast("Beaker full.", "warn"); addMaterial(CATALOG.find(x => x.name.includes("Perfumer's Alcohol")), rem, 100); };
+el("mixBtn").onclick = () => { if (!state.layers.length) return showToast("Nothing to mix.", "warn"); animateMix(() => showToast("Formula homogenized — scent readout updated.")); };
+el("resetBtn").onclick = () => { state.layers = []; state.mixed = false; updateBeaker(); renderLedger(); showToast("Beaker cleared."); };
+el("exportBtn").onclick = exportFormulaTxt;
 
-      if (missing.length > 0) {
-        badge.textContent = "Needs Work";
-        box.textContent = `Missing ${missing.join(" and ")} note(s). Solvents are treated purely as diluents (${solventPct}% of batch).`;
-      } else if (topPct >= 15 && topPct <= 35 && heartPct >= 15 && heartPct <= 35 && basePct >= 40 && basePct <= 65) {
-        badge.textContent = "Master Blend";
-        box.textContent = `Great pyramid balance (${topPct}% / ${heartPct}% / ${basePct}% of active oil). Active concentration: ${activeConc}%.`;
-      } else if (topPct > 50 || heartPct > 50 || basePct > 75) {
-        badge.textContent = "Unbalanced";
-        box.textContent = `One family is dominating (${topPct}% top / ${heartPct}% heart / ${basePct}% base). Try smoothing it out with the lighter layers.`;
-      } else {
-        badge.textContent = "Balanced";
-        box.textContent = `Solid structure (${topPct}% top / ${heartPct}% heart / ${basePct}% base). You're sitting at ${activeConc}% active oil concentration.`;
-      }
-    }
-
-    renderOrgan();
-  </script>
+renderChips(); renderCatalog(); renderSelected(); updateBeaker(); renderLedger();
+</script>
 </body>
 </html>
